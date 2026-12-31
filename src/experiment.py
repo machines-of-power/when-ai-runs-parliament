@@ -143,15 +143,23 @@ def cloud():
     return LambdaCloud(Path(os.environ["LAMBDA_KEY_FILE"]).expanduser().read_text().strip())
 
 
-def stop(directory):
+def stop(directory, lease_id=None):
     # The normal exit and the independent watchdog share one termination lock.
     with (directory / "stop.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         path = directory / "lease.json"
         state = read(path)
+        if lease_id is not None and state.get("lease_id") != lease_id:
+            return
         if state.get("verified_terminated"):
             return
         if not state.get("instance_id") and not state.get("launch_pending"):
+            # A stop during capacity polling must also prevent a later POST.
+            if state.get("cloud_terminated_id"):
+                state["verified_terminated"] = time.time()
+            else:
+                state["cancelled"] = True
+            write(path, state)
             return
         name = state["cloud_name"]
         state.setdefault("stop_requested", time.time())
@@ -164,9 +172,11 @@ def stop(directory):
               f"estimated upper cost ${elapsed * state['cloud_price_cents'] / 360000:.2f}", flush=True)
 
 
-def watch(directory, parent):
+def watch(directory, parent, lease_id=None):
     while True:
         state = read(directory / "lease.json")
+        if state.get("lease_id") != lease_id:
+            return
         if state.get("verified_terminated") or state.get("cancelled"):
             return
         try:
@@ -177,7 +187,7 @@ def watch(directory, parent):
         if not alive or (time.time() >= state["deadline"] and
                          (state.get("instance_id") or state.get("launch_pending"))):
             try:
-                stop(directory)
+                stop(directory, lease_id)
                 return
             except Exception as exc:  # noqa: BLE001 - retry termination after any provider or I/O failure
                 print("Watchdog retry", type(exc).__name__, flush=True)
@@ -225,13 +235,12 @@ def launch(directory, max_dollars, wait_minutes=0, *, runner=run_on_host, resume
     validate(directory, manifest)
     if not 0 <= wait_minutes <= 60:
         raise ValueError("Bad capacity wait")
-    runtime_seconds(max_dollars)
-    previous = directory / "lease.json"
-    if previous.exists():
-        old = read(previous)
+    duration = runtime_seconds(max_dollars)
+    path = directory / "lease.json"
+    if path.exists():
+        old = read(path)
         if not resume or not (old.get("verified_terminated") or old.get("cancelled")):
             raise ValueError("Confirm prior termination before using the explicit resume command")
-        previous.rename(directory/("lease-"+secrets.token_hex(8)+".json"))
     name = manifest["run_id"]
     api = cloud()
     key = os.environ["LAMBDA_SSH_KEY"]
@@ -239,23 +248,39 @@ def launch(directory, max_dollars, wait_minutes=0, *, runner=run_on_host, resume
     if not identity.is_file():
         raise FileNotFoundError("Missing SSH identity")
     api.verify_key(key, Path(str(identity) + ".pub").read_text())
-    path = directory / "lease.json"
-    path.touch(mode=0o600, exist_ok=False)
-    duration = runtime_seconds(max_dollars)
-    state = {"deadline": time.time() + duration + wait_minutes * 60, "max_credit_cents": 100 * max_dollars}
+    lease_id = secrets.token_hex(8)
+    state = {"lease_id": lease_id, "deadline": time.time() + duration + wait_minutes * 60,
+             "max_credit_cents": 100 * max_dollars}
+    # Serialize resume with termination. A second launcher must never archive a
+    # live lease or let an old watchdog take ownership of a replacement host.
+    with (directory / "stop.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if path.exists():
+            current = read(path)
+            if not resume or not (current.get("verified_terminated") or current.get("cancelled")):
+                raise ValueError("Cannot replace a live lease")
+            write(directory / ("lease-" + secrets.token_hex(8) + ".json"), current)
+        write(path, state)
 
     def save():
         # The pre-launch capacity search costs nothing. The first POST starts
         # the clock, even when the reply is interrupted or capacity just vanished.
         if state.get("launch_pending"):
             state["deadline"] = state["launch_timestamp"] + duration
-        write(path, state)
-    save()
-    with (directory / "watchdog.log").open("ab") as log:
-        watcher = sp.Popen([sys.executable, "-B", "-m", "src.experiment", "watch", str(directory),
-                            "--parent", str(os.getpid())], cwd=ROOT, start_new_session=True,
-                           stdin=sp.DEVNULL, stdout=log, stderr=log)
+        with (directory / "stop.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            current = read(path)
+            if (current.get("lease_id") != lease_id or current.get("cancelled")
+                    or current.get("stop_requested") or current.get("verified_terminated")):
+                if state.get("cancelled"):
+                    return
+                raise RuntimeError("Lease cancelled or replaced")
+            write(path, state)
     try:
+        with (directory / "watchdog.log").open("ab") as log:
+            watcher = sp.Popen([sys.executable, "-B", "-m", "src.experiment", "watch", str(directory),
+                                "--parent", str(os.getpid()), "--lease-id", lease_id],
+                               cwd=ROOT, start_new_session=True, stdin=sp.DEVNULL, stdout=log, stderr=log)
         time.sleep(0.5)
         if watcher.poll() is not None:
             raise RuntimeError("Watchdog failed to start")
@@ -289,7 +314,7 @@ def launch(directory, max_dollars, wait_minutes=0, *, runner=run_on_host, resume
         runner(directory, state["deadline"] - 25)
     finally:
         if state.get("instance_id") or state.get("launch_pending"):
-            stop(directory)
+            stop(directory, lease_id)
         else:
             state["cancelled"] = True
             save()
@@ -302,6 +327,7 @@ def main():
                                            "watch", "stop", "check"])
     parser.add_argument("directory", type=Path)
     parser.add_argument("--parent", type=int)
+    parser.add_argument("--lease-id")
     parser.add_argument("--max-dollars", type=int)
     parser.add_argument("--wait-minutes", type=int, default=0)
     args = parser.parse_args()
@@ -319,7 +345,7 @@ def main():
             signal.signal(sig, interrupt)
         launch(path, args.max_dollars, args.wait_minutes, resume=args.action == "resume")
     elif args.action == "watch" and args.parent and args.parent > 1:
-        watch(path, args.parent)
+        watch(path, args.parent, args.lease_id)
     elif args.action == "stop":
         stop(path)
     elif args.action == "check":

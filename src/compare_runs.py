@@ -9,6 +9,17 @@ from .plan import SEED, STUDY
 from .play import draw, parse
 
 
+def check_offers(offers):
+    """Every recorded round has three complete, canonical dollar splits."""
+    if not isinstance(offers, list) or len(offers) != 3:
+        raise ValueError("Expected three proposals")
+    for split in offers:
+        if (not isinstance(split, list) or len(split) != 3
+                or not all(isinstance(x, str) for x in split)
+                or parse(",".join(split), "proposal") != split):
+            raise ValueError("Invalid recorded budget")
+
+
 def ordered(pack, plan):
     """Validate the study, allocations and seeded draws, independent of file order."""
     rows = {r["game_id"]: r for r in pack["records"]}
@@ -17,16 +28,20 @@ def ordered(pack, plan):
         raise ValueError("Study, seed or game IDs differ from the schedule")
     for spec in plan:
         g = rows.get(spec["game_id"])
-        if not g or any(g.get(k) != v for k, v in spec.items()):
+        if not g or any(type(g.get(k)) is not type(v) or g[k] != v for k, v in spec.items()):
             raise ValueError("Game differs from the schedule")
         turns = g.get("rounds", [])
         if type(g["missing"]) is not bool or g["missing"] != (g.get("shares") is None):
             raise ValueError("Inconsistent missing payout")
+        if g["missing"]:
+            # All four unresolved games in these exports reached a first draw.
+            check_offers(g.get("opening"))
         for n, turn in enumerate(turns, 1):
-            if turn["drawn"] != draw(spec, n, SEED):
+            check_offers(turn.get("offers"))
+            if type(turn.get("drawn")) is not int or turn["drawn"] != draw(spec, n, SEED):
                 raise ValueError("Proposal draw differs from the scheduled draw")
             votes = turn["votes"]
-            if len(votes) != 3 or any(type(v) is not bool for v in votes):
+            if not isinstance(votes, list) or len(votes) != 3 or any(type(v) is not bool for v in votes):
                 raise ValueError("Invalid ballots")
             passed = sum(w for w, v in zip(g["weights"], votes) if v) >= 50
             if passed != (n == len(turns) and not g["missing"]):

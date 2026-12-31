@@ -78,6 +78,12 @@ class Study(TestCase):
             self.assertEqual(len(sent), len(set(sent)))
             self.assertEqual(counts, verify(root))
             self.assertEqual(counts, collect(root, infer, time() + 5))
+            events = root / "events.jsonl"
+            saved = events.read_text()
+            events.write_text(saved.replace('"votes": [false,', '"votes": [0,', 1))
+            with self.assertRaisesRegex(ValueError, "votes"):
+                verify(root)
+            events.write_text(saved)
             with patch("src.experiment.validate"), patch("src.analyze.schedule", return_value=plan):
                 pack = analyze.extract(root)
             for record in pack["records"]:
@@ -107,3 +113,9 @@ class Study(TestCase):
             self.assertEqual(counts["completed"], 0)
             self.assertEqual(counts["stalled"], 1)
             self.assertEqual(counts, verify(root))
+            path = root / "decisions.jsonl"
+            last = json.loads(path.read_text().splitlines()[-1])
+            with path.open("a") as stream:
+                print(json.dumps(dict(last, attempt=4, seq=last["seq"]+1)), file=stream)
+            with self.assertRaisesRegex(ValueError, "out-of-order"):
+                verify(root)

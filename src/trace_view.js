@@ -22,6 +22,7 @@ const node = (tag,value,cls='') => {
 }
 for (const g of games) {
   g.small=g.weights.indexOf(9)
+  g.roundCount=g.traces.reduce((n,t)=>Math.max(n,t.round),g.rounds.length)
   if (!g.shares) {g.cents=null;g.band="missing";continue}
   g.paidAll=Math.min(...g.shares)>0
   g.even=g.shares.every(x=>Number(x)===10)
@@ -65,8 +66,11 @@ function searchGames() {
     })
     if (hits.length) matches.push({game:g,hits})
   }
-  if (sort==='low') matches.sort((a,b)=>a.game.cents-b.game.cents)
-  if (sort==='high') matches.sort((a,b)=>b.game.cents-a.game.cents)
+  if (sort==='low' || sort==='high') matches.sort((a,b)=>{
+    const x=a.game.cents,y=b.game.cents
+    if (x===null || y===null) return Number(x===null)-Number(y===null)
+    return sort==='low'?x-y:y-x
+  })
   if (sort==='hits') matches.sort((a,b)=>b.hits.length-a.hits.length)
   const n=matches.length
   if (embedded) list.closest('.workspace').classList.toggle('single',Boolean(number) && n===1)
@@ -88,7 +92,7 @@ function searchGames() {
     const head=node('span','','row')
     const pay=node('b',g.cents===null?'Unresolved':g.even?'Equal split':g.paidAll?'Three paid':'Two paid','smallmoney')
     head.append(node('strong','Game '+g.number),pay)
-    const detail=matcher?roleOf(g,first)+' · '+kindOf(first):plural(g.rounds.length,'round')
+    const detail=matcher?roleOf(g,first)+' · '+kindOf(first):plural(g.roundCount,'round')
     b.append(head,node('small',plural(hits.length,'trace')+' · '+detail))
     if (matcher) {
       const s=first.reasoning
@@ -146,7 +150,7 @@ function selectGame(i,fromList=false) {
     link.onclick=()=>parent.postMessage({type:'show-record',number:g.number},'*')
     byId('heading').replaceChildren(link)
   }
-  text('length',plural(g.rounds.length,'round'))
+  text('length',plural(g.roundCount,'round'))
   byId('prev').disabled=i===0
   byId('next').disabled=i===matches.length-1
   byId('split').replaceChildren()

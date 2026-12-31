@@ -35,6 +35,32 @@ class Notebook(unittest.TestCase):
         seats = json.dumps(palette.SEAT_MARKS, separators=(',', ':'))
         self.assertIn(f'"seats":{seats}', self.html)
 
+    def test_downloadable_split_chart_includes_zero_and_matches_approved_proposals(self):
+        svg = ElementTree.parse(ROOT / "figures/split-30-all.svg")
+        labels = [node.get("aria-label") for node in svg.findall(".//*[@aria-label]")]
+        for cohort, name in zip(coalitions.COHORTS, coalitions.NAMES):
+            groups = [[], [], []]
+            for g in self.groups[cohort]["rows"]:
+                if g["missing"]:
+                    continue
+                p = g["rounds"][-1]["drawn"]
+                if g["weights"][p] != 45:
+                    continue
+                s = g["weights"].index(9)
+                amounts = [float(g["shares"][i]) for i in (p, s, 3-p-s)]
+                choice = {(True, False): 0, (False, True): 1, (True, True): 2}
+                groups[choice[amounts[1] > 0, amounts[2] > 0]].append(amounts)
+            total = sum(map(len, groups))
+            self.assertIn(f"{total} proposals that passed", labels)
+            for rows, party in zip(groups, ("9-seat party", "Other 45-seat party", "Both parties")):
+                prefix = f"{name} · {party} · {len(rows)/total:.1%} · "
+                label, = [value for value in labels if value.startswith(prefix)]
+                if not rows:
+                    self.assertIn(f"0 of {total} proposals", labels)
+                    continue
+                amounts = [f"${sum(v)/len(rows):.2f}" if any(v) else "$0" for v in zip(*rows)]
+                self.assertTrue(label.endswith(", ".join(amounts)), label)
+
     def test_html_and_averages(self):
         self.assertEqual(self.html, (ROOT / 'notebook.html').read_text())
         self.assertNotIn('0 of 720 games collected', self.html)

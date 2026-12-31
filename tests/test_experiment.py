@@ -128,6 +128,28 @@ class SnapshotGuards(unittest.TestCase):
                 experiment.upload(self.directory, self.manifest)
         self.remote.assert_called_once()
 
+    def test_stop_during_capacity_search_prevents_launch(self):
+        key = self.root / "fixture"
+        key.touch()
+        key.with_suffix(".pub").write_text("test")
+        self.stack.enter_context(patch.dict(experiment.os.environ, LAMBDA_IDENTITY=str(key), LAMBDA_SSH_KEY="fixture"))
+        self.stack.enter_context(patch.object(experiment.time, "sleep"))
+        self.watcher.return_value.poll.return_value = None
+
+        def acquire(name, key, state, save, wait_seconds):
+            experiment.stop(self.directory)
+            state.update(launch_pending=True, launch_timestamp=experiment.time.time())
+            save()
+            self.fail("A cancelled lease must not reach the rental request")
+
+        api = self.cloud.return_value
+        api.acquire.side_effect = acquire
+        with self.assertRaisesRegex(RuntimeError, "Lease cancelled"):
+            experiment.launch(self.directory, 1, wait_minutes=10)
+        self.assertTrue(experiment.read(self.directory / "lease.json")["cancelled"])
+        api.wait_ready.assert_not_called()
+        api.terminate.assert_not_called()
+
     def test_change_during_capacity_wait_stops_original_lease(self):
         key = self.root / "fixture"
         key.touch()
@@ -218,6 +240,19 @@ class RunGuardTests(unittest.TestCase):
                 self.api.acquire("my-experiment", "key", {}, lambda: None)
         self.api._request.assert_not_called()
 
+    def test_wait_preserves_lower_price_ceiling(self):
+        api = cloud.LambdaCloud("test", max_cents=375)
+        api._get, api._inventory, api._request = self.api._get, self.api._inventory, self.api._request
+        with self.assertRaisesRegex(cloud.CloudError, "price"):
+            api.acquire("my-experiment", "key", {}, lambda: None, wait_seconds=10)
+        api._request.assert_not_called()
+
+    def test_launch_throttle_cannot_run_past_capacity_window(self):
+        self.api._clock = Mock(side_effect=[0, 1, 11, 11, 11])
+        with self.assertRaisesRegex(cloud.CloudError, "No capacity"):
+            self.api.acquire("my-experiment", "key", {}, lambda: None, wait_seconds=10)
+        self.api._request.assert_not_called()
+
     def test_dropped_launch_response_reconciles_without_second_rental(self):
         found = dict(self.host, region={"name": "region"}, ssh_key_names=["key"])
         self.api._inventory.side_effect = [[], [found]]
@@ -244,15 +279,27 @@ class RunGuardTests(unittest.TestCase):
     def test_watchdog_moves_to_cleanup_on_expiry_and_parent_exit(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(experiment, "stop") as stop:
             directory = Path(tmp)
-            experiment.write(directory / "lease.json", {"deadline": 0, "instance_id": "mine"})
+            experiment.write(directory / "lease.json", {"deadline": 0, "instance_id": "mine", "lease_id": "first"})
             with patch.object(experiment.os, "kill"):
-                experiment.watch(directory, 123)
-            stop.assert_called_once_with(directory)
+                experiment.watch(directory, 123, "first")
+            stop.assert_called_once_with(directory, "first")
             stop.reset_mock()
-            experiment.write(directory / "lease.json", {"deadline": 1e11})
+            experiment.write(directory / "lease.json", {"deadline": 1e11, "lease_id": "second"})
             with patch.object(experiment.os, "kill", side_effect=ProcessLookupError()):
-                experiment.watch(directory, 123)
-            stop.assert_called_once_with(directory)
+                experiment.watch(directory, 123, "first")
+                stop.assert_not_called()
+                experiment.watch(directory, 123, "second")
+            stop.assert_called_once_with(directory, "second")
+
+    def test_old_watchdog_cannot_stop_replacement_lease(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(experiment, "cloud") as provider:
+            folder = Path(tmp)
+            path = folder / "lease.json"
+            state = {"lease_id": "second", "instance_id": "new", "cloud_name": "experiment"}
+            experiment.write(path, state)
+            experiment.stop(folder, "first")
+            provider.assert_not_called()
+            self.assertEqual(experiment.read(path), state)
 
     def test_only_one_h100_can_be_selected(self):
         for sku in ("gpu_2x_h100_sxm5", "gpu_4x_h100_sxm5", "gpu_8x_h100_sxm5"):

@@ -70,6 +70,7 @@ class LambdaCloud:
         self.max_cents = LIMITS[sku] if max_cents is None else max_cents
         if type(self.max_cents) is not int or not 0 < self.max_cents <= LIMITS[sku]:
             raise CloudError("Invalid hourly price ceiling for this instance type")
+        self._price_limit = self.max_cents
         self._key = api_key
         self._open = opener or build_opener(_NoRedirect()).open
         self._sleep, self._clock, self._jitter = sleep, clock, jitter
@@ -229,7 +230,7 @@ class LambdaCloud:
                 # Only the two single-H100 SKUs qualify. Never substitute a bundle.
                 for sku, max_cents in LIMITS.items():
                     if offers.get(sku, {}).get("regions_with_capacity_available"):
-                        self.sku, self.max_cents = sku, max_cents
+                        self.sku, self.max_cents = sku, min(max_cents, self._price_limit)
                         break
             offer = offers.get(self.sku)
             if offer is not None:
@@ -253,6 +254,8 @@ class LambdaCloud:
                         "ssh_key_names": [ssh_key],
                     }
                     self._wait_slot(LAUNCH)
+                    if wait_seconds and self._clock() >= until:
+                        break
                     state.update(
                         cloud_name=name,
                         cloud_key=ssh_key,

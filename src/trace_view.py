@@ -21,21 +21,30 @@ def records(path):
 
 def collect(folder, manifest, verified=None):
     """Join by the stable game ID. Do not treat an unsuccessful attempt as a vote."""
-    counts = verified["counts"] if verified else validate(folder, manifest, require_pending=False)
+    if verified:
+        # The public export has no trace text. Replay the actual journals before
+        # associating private decisions with its payouts.
+        from .analyze import extract
+        if extract(folder) != verified:
+            raise ValueError("Private games differ from the numerical export")
+        counts = verified["counts"]
+    else:
+        counts = validate(folder, manifest, require_pending=False)
     if counts["completed"] + counts.get("stalled",0) != counts["scheduled"]:
         raise ValueError("The explorer requires the final payouts of a completed run.")
     games = {}
-    for row in records(folder / "games.jsonl"):
+    completed = records(folder / "games.jsonl") if counts["completed"] else ()
+    for row in completed:
         game = {key: row[key] for key in ("number", "weights", "shares", "payments", "rounds")}
         games[row["game_id"]] = dict(game, traces=[])
 
-    if verified:
-        for g in verified["records"]:
-            if g["missing"]:
-                games[g["game_id"]]=dict(number=g["number"],weights=g["weights"],shares=None,
-                    payments=None,rounds=[],traces=[])
-        if game_signature(verified["records"]) != game_signature(games.values()):
-            raise ValueError("Private games differ from the numerical export")
+    if counts.get("stalled"):
+        for g in manifest["games"]:
+            if g["game_id"] not in games:
+                games[g["game_id"]] = dict(number=g["number"], weights=g["weights"],
+                                           shares=None, payments=None, rounds=[], traces=[])
+    if len(games) != counts["scheduled"]:
+        raise ValueError("Missing game records")
     # Many opening instructions repeat. Store each distinct prompt only once.
     prompts = {}
     fields = ("round", "player", "kind", "attempt", "reasoning", "answer", "error",

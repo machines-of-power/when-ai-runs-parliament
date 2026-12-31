@@ -67,7 +67,7 @@ def summarize(records, *, ai=False):
 def extract(directory):
     """Replay private journals and allow only the listed numerical decisions into public data."""
     from .experiment import validate
-    from .replications import RUNS, journal_key, load
+    from .replications import RUNS, archive_checker, journal_key, load
     from .serve import valid_limits
 
     with (directory / "manifest.json").open() as f:
@@ -82,7 +82,7 @@ def extract(directory):
                 raise ValueError("Journal does not match the study protocol")
         else:
             validate(directory, manifest, require_pending=False)
-        run = _Run(directory, manifest)
+        run = _Run(directory, manifest, check_reply=archive_checker(key, manifest) if key else None)
         records = []
         for info in plan:
             g = run.games[info["game_id"]]

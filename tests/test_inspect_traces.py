@@ -100,3 +100,17 @@ class TraceReader(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "final payouts"):
                 main([tmp, "--html"])
             self.assertFalse((folder / "trace-explorer.html").exists())
+
+    def test_stalled_run_with_no_payment_log_keeps_its_traces(self):
+        from src.trace_view import collect
+        game = dict(game_id="a", number=1, weights=[9, 45, 45])
+        attempt = dict(game_id="a", round=1, kind="vote", player=1, attempt=3,
+                       prompt="Vote?", answer="unclear", error="Invalid")
+        with tempfile.TemporaryDirectory() as tmp, patch("src.trace_view.validate") as validate:
+            folder = Path(tmp)
+            (folder / "decisions.jsonl").write_text(json.dumps(attempt) + "\n")
+            validate.return_value = {"completed": 0, "stalled": 1, "scheduled": 1}
+            record, = collect(folder, {"games": [game]})["games"]
+            self.assertIsNone(record["shares"])
+            self.assertIsNone(record["payments"])
+            self.assertEqual(record["traces"][0]["attempt"], 3)

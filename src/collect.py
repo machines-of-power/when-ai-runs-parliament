@@ -40,10 +40,24 @@ def _rows(path, log):
             yield record.pop("seq"), log, record
 
 
+def _same(actual, expected):
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(expected, list):
+        return len(actual) == len(expected) and all(
+            _same(a, b) for a, b in zip(actual, expected)
+        )
+    if isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(
+            _same(actual[k], v) for k, v in expected.items()
+        )
+    return actual == expected
+
+
 def _check(row, expected):
     # JSON types matter, in particular 0 vs false for ballots and player indices.
     for k, v in expected.items():
-        if k not in row or type(row[k]) is not type(v) or row[k] != v:
+        if k not in row or not _same(row[k], v):
             raise ValueError(f"Checkpoint mismatch in {k} for {row.get('game_id')}")
 
 
@@ -94,7 +108,8 @@ class _Election:
                    for i, value in enumerate(self.choices))
 
     def request(self, i):
-        if self.completed or self.passed or i not in (0, 1, 2) or self.choices[i] is not None:
+        if (self.completed or self.passed or type(i) is not int or i not in (0, 1, 2)
+                or self.choices[i] is not None or self.tries[i] >= TRIES):
             raise ValueError("Duplicate or out-of-order decision")
         voting = self.drawn is not None
         kind = "vote" if voting else "proposal"
@@ -152,7 +167,7 @@ class _Election:
 
 
 class _Run:
-    def __init__(self, directory, manifest):
+    def __init__(self, directory, manifest, *, check_reply=None):
         self.directory = directory
         self.games = {g["game_id"]: _Election(manifest, g) for g in manifest["games"]}
         if len(self.games) != len(manifest["games"]):
@@ -160,11 +175,13 @@ class _Run:
         self.seq = 0
         streams = [_rows(self.path(log), log) for log in LOGS]
         for seq, log, row in heapq.merge(*streams, key=lambda item: item[0]):
-            if seq != self.seq + 1 or row["game_id"] not in self.games:
+            if type(seq) is not int or seq != self.seq + 1 or row["game_id"] not in self.games:
                 raise ValueError("Missing, duplicate or unexpected checkpoint")
             game = self.games[row["game_id"]]
             if log == "decisions":
                 game.decision(row)
+                if check_reply is not None:
+                    check_reply(row)
             else:
                 game.advance(log, row)
             self.seq = seq
