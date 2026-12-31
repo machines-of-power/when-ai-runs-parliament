@@ -24,7 +24,7 @@ The distribution comparison uses Wasserstein distance in dollars. It pairs sorte
 
 ## Trace flags
 
-[Full transcripts of the cited proposals](traces/) are plain text so a citation can point directly to a passage. The two Game 125 records have matching player positions, game prompts and draws. The vote prompts reflect the proposals each model actually made.
+The [sample traces](sample-traces/) folder contains ten complete proposal transcripts, five from each model. The compressed files contain game records and trace classifications. The full decision journals remain private. The two Game 125 records have matching player positions, game prompts and draws. The vote prompts reflect the proposals each model actually made.
 
 [trace-flags.csv.gz](trace-flags.csv.gz) has 2,880 rows, one for each 45-seat party’s opening proposal in each game. It includes proposals that lost the draw. Join to the corresponding model’s export on `game` (the numerical game number) and `player` (one-based). Flags are 1 for a match and 0 otherwise.
 

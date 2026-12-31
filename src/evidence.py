@@ -28,7 +28,7 @@ def trace_range(path, quotation):
 def trace_links(root, excerpts):
     links = {}
     for key, text in excerpts.items():
-        relative = f"data/traces/{key}.txt"
+        relative = f"data/sample-traces/{key}.txt"
         lines = trace_range(root / relative, text)
         links[key] = f"{REPOSITORY}/blob/main/{relative}#{lines}"
     return links

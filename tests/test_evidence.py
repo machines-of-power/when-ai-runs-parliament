@@ -23,11 +23,11 @@ class PublishedEvidence(unittest.TestCase):
                               c['selected'], c['both'], c['small_only']), expected)
 
     def test_citations_and_proposal_headers(self):
-        folder = ROOT / 'data/traces'
+        folder = ROOT / 'data/sample-traces'
         index = (folder / 'README.md').read_text()
         sources = sorted(folder.glob('*.txt'))
         self.assertEqual(len(sources), 10)
-        self.assertEqual(index.count('blob/main/data/traces/'), 14)
+        self.assertEqual(index.count('blob/main/data/sample-traces/'), 14)
         for path in sources:
             model, game = path.stem.split('-')
             g = next(g for g in self.runs[model]['records'] if g['number'] == int(game))

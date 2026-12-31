@@ -15,19 +15,19 @@ trace-explorer.html
 !/data/muse.json.gz
 !/data/README.md
 !/data/trace-flags.csv.gz
-!/data/traces/
-/data/traces/*
-!/data/traces/README.md
-!/data/traces/muse-12.txt
-!/data/traces/muse-125.txt
-!/data/traces/muse-306.txt
-!/data/traces/muse-35.txt
-!/data/traces/muse-6.txt
-!/data/traces/qwen-125.txt
-!/data/traces/qwen-15.txt
-!/data/traces/qwen-275.txt
-!/data/traces/qwen-306.txt
-!/data/traces/qwen-35.txt
+!/data/sample-traces/
+/data/sample-traces/*
+!/data/sample-traces/README.md
+!/data/sample-traces/muse-12.txt
+!/data/sample-traces/muse-125.txt
+!/data/sample-traces/muse-306.txt
+!/data/sample-traces/muse-35.txt
+!/data/sample-traces/muse-6.txt
+!/data/sample-traces/qwen-125.txt
+!/data/sample-traces/qwen-15.txt
+!/data/sample-traces/qwen-275.txt
+!/data/sample-traces/qwen-306.txt
+!/data/sample-traces/qwen-35.txt
 
 # Local environments, scratch notebooks and credentials
 .DS_Store
