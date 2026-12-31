@@ -1,6 +1,6 @@
 # What happens when AI runs parliament?
 
-[**Open the interactive notebook**](https://machines-of-power.github.io/when-ai-runs-parliament/) · [Download HTML](https://github.com/machines-of-power/when-ai-runs-parliament/raw/refs/heads/main/notebook.html) · [Read the quoted traces](data/traces/) · [Inspect the data](data/)
+[**Open the interactive notebook**](https://machines-of-power.github.io/when-ai-runs-parliament/) · [Download HTML](https://github.com/machines-of-power/when-ai-runs-parliament/raw/refs/heads/main/notebook.html) · [Read the quoted traces](data/traces/) · [Inspect the data](data/) · [Download figures](figures/)
 
 Two parties have 45 seats each. A third has nine. Any two can pass a $30 budget. When one of the large parties writes the budget, which rivals get paid?
 

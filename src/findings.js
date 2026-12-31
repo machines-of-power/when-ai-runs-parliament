@@ -31,7 +31,7 @@ function renderOffers(){
   let active
   rows.forEach((row,i)=>{
     const b=document.createElement('button')
-    b.style.setProperty('--tile',dots[row.choice])
+    b.style.setProperty('--tile',tiles[row.choice])
     b.tabIndex=i===0?0:-1
     b.dataset.index=i
     b.setAttribute('aria-label',describeOffer(key,row))

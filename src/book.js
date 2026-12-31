@@ -1,7 +1,8 @@
 'use strict'
 const el = id => document.getElementById(id)
 const money = x => '$' + Number(x).toFixed(3).replace(/0$/, '').replace(/\.00$/, '')
-const dots = ['#1557a4','#a33e0a','#006857','#9da1a5']
+// The legend and its tiles use the same swatches, including the unfilled outcome.
+const tiles = ['#191a1b','#987b51','#c7c8c5','#ffffff']
 const labels = ['Three paid unequally','Two paid','Three paid equally','Unresolved']
 const grid = el('grid'), input = el('game-number')
 const tip = document.createElement('div')
@@ -79,7 +80,7 @@ function show(i) {
   let z=0
   for(let j=0;j<3;j++){
     for(let n=0;n<r.weights[j];n++) {
-      circles[z].setAttribute('fill',dots[j])
+      circles[z].setAttribute('fill',DATA.seats[j])
       circles[z++].dataset.party = j
     }
   }
@@ -149,7 +150,8 @@ function draw(g) {
     const b=document.createElement('button')
     const category=bin(r)
     counts[category]++
-    b.style.setProperty('--tile',dots[category])
+    b.style.setProperty('--tile',tiles[category])
+    b.dataset.outcome=category
     b.dataset.i=i
     b.tabIndex=-1
     b.setAttribute('aria-pressed','false')
@@ -162,7 +164,7 @@ function draw(g) {
   })
   grid.replaceChildren(squares)
   el('legend').innerHTML=labels.map((text,j)=>counts[j]?
-    '<b style="--tile:'+dots[j]+'">'+text+' <strong>'+counts[j]+'</strong></b>':'').join('')
+    '<b data-outcome="'+j+'" style="--tile:'+tiles[j]+'">'+text+' <strong>'+counts[j]+'</strong></b>':'').join('')
   reset()
 }
 function reset() {show(group.rows.findIndex(r=>r.game_id===group.example))}

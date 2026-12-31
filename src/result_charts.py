@@ -4,20 +4,19 @@ import html
 from .chamber import SEATS
 from .coalitions import CHOICES as titles, COHORTS, NAMES
 
-blue = "#1557a4"
-rust = "#ab440d"
-gray = "#50646b"
-ink = "#15262d"
-muted = "#47616a"
-rule = "#c8d4d7"
-parliaments = (ink, "#006857", blue, "#a33e0a")
-colors = ["#1557a4", "#ad4418", "#006b57"]
+from . import palette
+
+ink, muted, rule = palette.INK, palette.GRAPHITE, palette.SILVER
+gray = muted
+parliaments = (ink, *(palette.COHORTS[k] for k in COHORTS))
+colors = palette.SEAT_INKS
+small_ink, large_ink = colors[:2]
 chamber = "".join(
     '<g fill="' + color + '">' + "".join(part) + "</g>"
     for color, part in [
-        (ink, SEATS[:45]),
+        (palette.SEAT_MARKS[2], SEATS[:45]),
         (colors[0], SEATS[45:54]),
-        (colors[1], SEATS[54:]),
+        (palette.SEAT_MARKS[1], SEATS[54:]),
     ]
 )
 
@@ -41,7 +40,7 @@ def partner_svg(mode, totals, logo, phone=False):
         "deal": "Each game counts once if a 45-seat party proposed the deal that passed.",
     }[mode]
     s = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" class="{style}" role="group" aria-label="{title} · {caption}"><title>{title} · {caption}</title><desc>{explanation} Baron–Ferejohn gives the proposer two equally valuable partners. The chart shows the symmetric case. Frequencies of offers to the small party only, the other large party only, or both.</desc><style> .item:focus .bg,.item:hover .bg{{fill:#e6eef2}}</style><rect width="100%" height="100%" fill="white"/>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" class="{style}" role="group" aria-label="{title} · {caption}"><title>{title} · {caption}</title><desc>{explanation} Baron–Ferejohn gives the proposer two equally valuable partners. The chart shows the symmetric case. Frequencies of offers to the small party only, the other large party only, or both.</desc><style> .item:focus .bg,.item:hover .bg{{fill:#e8e2d6}}</style><rect width="100%" height="100%" fill="white"/>'
     ]
 
     def text(x, y, t, size, c=ink, anchor="start", serif=False, bold=False):
@@ -103,9 +102,9 @@ def partner_svg(mode, totals, logo, phone=False):
         y = first + dy * i
         k = i - 1
         if phone and mode == "first" and i == 3:
-            block(a - 6, y, w - 2 * a + 12, dy, "#fff2e9")
+            block(a - 6, y, w - 2 * a + 12, dy, "#e8e2d6")
         if not i:
-            block(a - 6, y, w - 2 * a + 12, dy, "#f0f4f5")
+            block(a - 6, y, w - 2 * a + 12, dy, "#f5f2ec")
             nm = "Baron–Ferejohn"
             lab = "Indifferent · symmetric case"
             vals = [1, 1, 0]
@@ -147,7 +146,7 @@ def partner_svg(mode, totals, logo, phone=False):
                     "end",
                 )
             ht = 15 if phone else 17
-            block(x, y + (87 if phone else 61), bar, ht, "#dee6e8")
+            block(x, y + (87 if phone else 61), bar, ht, "#e8e2d6")
             if q:
                 block(x, y + (87 if phone else 61), bar * q / n, ht, col)
             s.append("</g>")
@@ -207,13 +206,13 @@ def gap_svg(groups, logo, mob=False):
     style = "compact" if mob else "wide"
     chamber = "".join(
         '<g fill="' + col + '">' + "".join(part) + "</g>"
-        for col, part in [(rust, SEATS[:45]), (blue, SEATS[45:54]), (rust, SEATS[54:])]
+        for col, part in [(large_ink, SEATS[:45]), (small_ink, SEATS[45:54]), (large_ink, SEATS[54:])]
     )
     W, top, row = (450, 195, 105) if mob else (1200, 291, 94)
     bottom = top + len(groups) * row
     H = bottom + (123 if mob else 100)
     s = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" class="{style} gap-chart" role="group" aria-label="Predicted and observed payouts"><title>Payouts by party size</title><desc>Baron–Ferejohn predicts equal expected payouts. The small party earned slightly less with human players and Qwen4, and $4.71 more with Muse Glimmer.</desc><style>.gap-chart text{{font-family:Plex,sans-serif;font-variant-numeric:tabular-nums}}.gap-chart text.ser{{font-family:Serif4,serif;font-weight:600}}.gap-chart .row:hover .bg,.gap-chart .row:focus .bg{{fill:#eef4f8}}</style>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" class="{style} gap-chart" role="group" aria-label="Predicted and observed payouts"><title>Payouts by party size</title><desc>Baron–Ferejohn predicts equal expected payouts. The small party earned slightly less with human players and Qwen4, and $4.71 more with Muse Glimmer.</desc><style>.gap-chart text{{font-family:Plex,sans-serif;font-variant-numeric:tabular-nums}}.gap-chart text.ser{{font-family:Serif4,serif;font-weight:600}}.gap-chart .row:hover .bg,.gap-chart .row:focus .bg{{fill:#f5f2ec}}</style>'
     ]
 
     def rect(x, y, w, h, col, cl=""):
@@ -227,13 +226,13 @@ def gap_svg(groups, logo, mob=False):
             f'<text x="{x}" y="{y}" class="{d}" font-size="{sz}" fill="{fill}" text-anchor="{anchor}" font-weight="{600 if bold else 400}">{html.escape(st)}</text>'
         )
 
-    def line(x, y, u, v, c="#d7dfe2", width=1, dash="none"):
+    def line(x, y, u, v, c="#c7c8c5", width=1, dash="none"):
         s.append(
             f'<line x1="{x}" y1="{y}" x2="{u}" y2="{v}" stroke="{c}" stroke-width="{width}" stroke-dasharray="{dash}"/>'
         )
 
     def mark(x, y, sm, r):
-        col = blue if sm else rust
+        col = small_ink if sm else large_ink
         if sm:
             s.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}"/>')
         else:
@@ -252,9 +251,9 @@ def gap_svg(groups, logo, mob=False):
         txt(pad, 88, "Payouts by party size", 31, ser=True)
         txt(pad, 117, "Average payout per party from a $30 budget.", 17)
         mark(24, 149, 1, 6)
-        txt(38, 155, "9-seat party", 16, blue, bold=True)
+        txt(38, 155, "9-seat party", 16, small_ink, bold=True)
         mark(193, 149, 0, 6)
-        txt(208, 155, "Per 45-seat party", 16, rust, bold=True)
+        txt(208, 155, "Per 45-seat party", 16, large_ink, bold=True)
         left = 65
         right = 378
         dx = 425
@@ -270,9 +269,9 @@ def gap_svg(groups, logo, mob=False):
             23,
         )
         mark(54, 218, 1, 9)
-        txt(76, 225, "9-seat party", 22, blue, bold=True)
+        txt(76, 225, "9-seat party", 22, small_ink, bold=True)
         mark(258, 218, 0, 9)
-        txt(279, 225, "Per 45-seat party", 22, rust, bold=True)
+        txt(279, 225, "Per 45-seat party", 22, large_ink, bold=True)
         left = 350
         right = 866
         dx = 1149
@@ -280,7 +279,7 @@ def gap_svg(groups, logo, mob=False):
         txt(dx, 247, "Payout gap", 20, ink, "end", bold=True)
         txt(dx, 272, "9 seats − 45 seats", 18, gray, "end")
     xx = lambda x: left + (x - 7) * (right - left) / 7
-    rect(pad - 6, top, W - 2 * pad + 12, row, "#f1f4f5")
+    rect(pad - 6, top, W - 2 * pad + 12, row, "#f5f2ec")
     for j in range(7, 15):
         txt(
             xx(j),
@@ -299,18 +298,18 @@ def gap_svg(groups, logo, mob=False):
             f'<g class="row" role="button" data-row="{i}" tabindex="0" aria-label="{name}. {desc}. Nine seats, ${x:.2f}. Per large party, ${y:.2f}. Payout gap, {signed}.">'
         )
         rect(pad - 6, y0, W - 2 * pad + 12, row, "transparent", "bg")
-        line(pad - 6, y0, W - pad + 6, y0, "#b4c1c6" if i == 0 else "#d4dcdf")
+        line(pad - 6, y0, W - pad + 6, y0, "#9a9b97" if i == 0 else "#c7c8c5")
         for j in range(7, 15):
             line(
                 xx(j),
                 y0 + (49 if mob else 0),
                 xx(j),
                 y0 + row - (8 if mob else 0),
-                "#85959b" if j == 10 else "#dbe3e5",
+                "#686b6c" if j == 10 else "#c7c8c5",
                 1.7 if j == 10 else 1,
                 "5 4" if j == 10 else "none",
             )
-        color = ink if not i else (blue if d > 0 else rust)
+        color = ink if not i else (small_ink if d > 0 else large_ink)
         txt(pad, y0 + (24 if mob else 42), name, 20 if mob else 27, parliaments[i], ser=True)
         txt(pad, y0 + (43 if mob else 69), desc, 14 if mob else 19, gray)
         txt(
@@ -325,8 +324,8 @@ def gap_svg(groups, logo, mob=False):
         if mob:
             txt(dx, y0 + 43, "9 seats − 45 seats", 14, gray, "end")
         if i:
-            line(xx(x), cy, xx(y), cy, "#9caeb5", 4)
-            for val, sm, unit in ((x, 1, blue), (y, 0, rust)):
+            line(xx(x), cy, xx(y), cy, "#9a9b97", 4)
+            for val, sm, unit in ((x, 1, small_ink), (y, 0, large_ink)):
                 mark(xx(val), cy, sm, 7 if mob else 10)
                 low = val == min(x, y)
                 txt(
@@ -341,7 +340,7 @@ def gap_svg(groups, logo, mob=False):
         else:
             mark(xx(10), cy, False, 10 if mob else 13)
             s.append(
-                f'<circle cx="{xx(10)}" cy="{cy}" r="{6 if mob else 8}" fill="{blue}" stroke="white" stroke-width="2"/>'
+                f'<circle cx="{xx(10)}" cy="{cy}" r="{6 if mob else 8}" fill="{small_ink}" stroke="white" stroke-width="2"/>'
             )
             txt(
                 xx(10) + (19 if mob else 25),
@@ -400,7 +399,7 @@ def budget_svg(rows, logo, view, phone=False):
         title = 'The most common budget' if view == 'common' else 'Where did the $30 go?'
         sub = 'Proposer first, then rivals from higher to lower pay.' if phone else 'Read from left to right. The proposer comes first, followed by its two rivals in order of payout.'
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" class="{style} budgets" role="group" aria-label="{title} {sub}"><title>{title}</title><desc>{sub}</desc>',
-         '<style>.budgets .row:hover .bg,.budgets .row:focus .bg{fill:#eef3f6}</style><rect width="100%" height="100%" fill="white"/>']
+         '<style>.budgets .row:hover .bg,.budgets .row:focus .bg{fill:#f5f2ec}</style><rect width="100%" height="100%" fill="white"/>']
 
     def text(x, y, value, size, color=ink, align='start', serif=False, bold=False):
         face = "Serif4,Georgia,serif" if serif else "Plex,Arial,sans-serif"
@@ -441,8 +440,8 @@ def budget_svg(rows, logo, view, phone=False):
             value = ' / '.join(amounts)
         desc = f'{name} · {label} · {value}'
         if phone and view == .01 and key == "qwen":
-            bar(pad-5,y,w-2*pad+10,dy,"#edf4fc")
-        s.append(f'<g class="row" data-budget="{key}" tabindex="0" role="button" aria-label="{html.escape(desc)}"><title>{html.escape(desc)}</title><rect class="bg" x="{pad-5}" y="{y}" width="{w-2*pad+10}" height="{dy}" fill="{"#f5f7f8" if not i else "transparent"}"/>')
+            bar(pad-5,y,w-2*pad+10,dy,"#e8e2d6")
+        s.append(f'<g class="row" data-budget="{key}" tabindex="0" role="button" aria-label="{html.escape(desc)}"><title>{html.escape(desc)}</title><rect class="bg" x="{pad-5}" y="{y}" width="{w-2*pad+10}" height="{dy}" fill="{"#f5f2ec" if not i else "transparent"}"/>')
         bar(pad-5, y, w-2*pad+10, 1, rule)
         scale = .22 if phone else .32
         s.append(f'<g transform="translate({pad} {y+(9 if phone else 25)}) scale({scale})" fill="{color}">'+''.join(SEATS)+'</g>')
@@ -453,7 +452,7 @@ def budget_svg(rows, logo, view, phone=False):
             text(pad+(84 if phone else 124),y+(52 if phone else 75),label,16 if phone else 20,muted)
         if sharing:
             by = y+(70 if phone else 41)
-            bar(left,by,span,22,'#e2e9eb')
+            bar(left,by,span,22,'#e8e2d6')
             bar(left,by,span*pct,22,color)
             for j in (1,2,3):
                 bar(left+span*j/4,by,1,22,'#ffffff')
@@ -462,7 +461,7 @@ def budget_svg(rows, logo, view, phone=False):
             for j, amount in enumerate(amounts):
                 center = left+span*(j+.5)/3
                 text(center,y+(75 if phone else 54),amount,25 if phone else 35,color,'middle',bold=True)
-                bar(center-span*.13,y+(86 if phone else 68),span*.26,9,'#e2e9eb')
+                bar(center-span*.13,y+(86 if phone else 68),span*.26,9,'#e8e2d6')
                 bar(center-span*.13,y+(86 if phone else 68),span*.26*shares[j]/30,9,color)
         s.append('</g>')
     bar(pad-5,bottom,w-2*pad+10,1,ink)
@@ -487,7 +486,7 @@ def post_svg(logo, *, budgets=None, openings=None, final_offers=None):
                 if sharing else "A 45-seat party needs five more votes. Who gets an offer in its opening budget?")
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" '
          f'class="wide" role="group" aria-label="{title}"><title>{title}</title><desc>{question}</desc>',
-         '<style>.target:hover .bg,.target:focus .bg{fill:#1557a4;fill-opacity:.08}</style>',
+         '<style>.target:hover .bg,.target:focus .bg{fill:#191a1b;fill-opacity:.08}</style>',
          '<rect width="100%" height="100%" fill="white"/>',
          f'<g transform="translate(55 29) scale(.171)">{logo}</g>']
 
@@ -524,7 +523,7 @@ def post_svg(logo, *, budgets=None, openings=None, final_offers=None):
     for i, (key, name, color) in enumerate(zip(("theory", *COHORTS), ("Baron–Ferejohn", *NAMES), parliaments)):
         y = 344 + 120*i
         if i == (2 if sharing else 3):
-            rect(42, y, 1516, 120, "#edf4fc" if sharing else "#fff2e9")
+            rect(42, y, 1516, 120, "#e8e2d6" if sharing else "#e8e2d6")
         rect(58, y, 1484, 1.5 if i else 2, rule if i else ink)
         if sharing:
             n, total = (budgets[key]["counts"][.01], budgets[key]["n"]) if i else (0, 1)
@@ -540,7 +539,7 @@ def post_svg(logo, *, budgets=None, openings=None, final_offers=None):
         text(211, y+54, name, 40, color, serif=True, spacing=-.9)
         text(212, y+91, label, 27, muted)
         if sharing:
-            rect(552, y+40, 749, 40, "#dfe7e9")
+            rect(552, y+40, 749, 40, "#e8e2d6")
             rect(552, y+40, 749*n/total, 40, color)
             for z in (1, 2, 3):
                 rect(551+749*z/4, y+40, 2, 40, "white")
@@ -555,7 +554,7 @@ def post_svg(logo, *, budgets=None, openings=None, final_offers=None):
                 else:
                     s.append('<g><title>Indifferent · symmetric case</title>')
                 text(cx, y+63, pct, 52, color if n else muted, "middle", True, -1)
-                rect(cx-141, y+82, 282, 15, "#dfe7e9")
+                rect(cx-141, y+82, 282, 15, "#e8e2d6")
                 rect(cx-141, y+82, 282*n/total, 15, color)
                 s.append("</g>")
     rect(58, 824, 1484, 2, ink)
@@ -602,9 +601,9 @@ def rival_svg(matrices, logo, phone=False):
     def mean_pair(rows):
         return [f"${fmean(xs):.2f}" if any(xs) else "$0" for xs in zip(*rows)]
 
-    def pair(x, y, amounts, size, gap):
-        text(x-gap, y, amounts[0], size, blue, "end")
-        text(x, y, "/", size-2, "#809194", "middle")
+    def pair(x, y, amounts, size, gap, small, large):
+        text(x-gap, y, amounts[0], size, small, "end")
+        text(x, y, "/", size-2, large, "middle")
         text(x+gap, y, amounts[1], size, parliaments[3])
 
     rect(pad, 83, w-2*pad, 2, ink)
@@ -637,36 +636,34 @@ def rival_svg(matrices, logo, phone=False):
             if n:
                 amounts = mean_pair(rows)
                 label += f" · 9 seats {amounts[0]} · other 45 seats {amounts[1]}"
-            s.append(f'<g data-rival="{key}" data-split="{choice}" role="button" tabindex="0" '
+            s.append(f'<g data-rival="{key}" data-split="{choice}" data-inverse="{int(rate >= .75)}" role="button" tabindex="0" '
                      f'aria-controls="matrix-detail" aria-pressed="false" aria-label="{html.escape(label)}">'
                      f'<title>{html.escape(label)}</title>')
-            strength = .049 + rate*.18
-            tint = "#" + "".join(f"{round(255*(1-strength)+int(color[j:j+2],16)*strength):02x}"
-                                 for j in (1, 3, 5))
-            rect(px, py, 354, 129, tint if n else "#f5f6f6")
+            paper, label_ink, percent, small, large, bar = palette.matrix_paper(rate)
+            rect(px, py, 354, 129, paper)
             if n:
-                rect(px, py, 354*rate, 6, color)
-            text(cx, py+37, labels[choice], 26, ink if n else muted, "middle")
-            text(cx, py+83, pct, 46, color if n else muted, "middle", True, -1)
+                rect(px, py, 354*rate, 6, bar)
+            text(cx, py+37, labels[choice], 26, label_ink, "middle")
+            text(cx, py+83, pct, 46, percent, "middle", True, -1)
             if n:
-                pair(cx, py+116, amounts, 30, 17)
+                pair(cx, py+116, amounts, 30, 17, small, large)
             else:
                 text(cx, py+114, "—", 26, muted, "middle")
             s.append("</g>")
 
     if phone:
-        rect(pad, 1728, 716, 102, "#f1f4f5")
+        rect(pad, 1728, 716, 102, "#f5f2ec")
         text(w//2, 1765, "Share of budgets and average payouts in each cell", 26, ink, "middle")
-        text(344, 1809, "9-seat party", 30, blue, "end", True)
+        text(344, 1809, "9-seat party", 30, small_ink, "end", True)
         text(372, 1809, "/", 28, muted, "middle")
         text(400, 1809, "other 45-seat party", 30, parliaments[3], serif=True)
         text(pad, 1861, "Human players from Fréchette, Kagel & Morelli (2005).", 22, muted)
         text(pad, 1890, "AI games by Machines of Power.", 22, muted)
     else:
-        rect(58, 1021, 1484, 62, "#f1f4f5")
+        rect(58, 1021, 1484, 62, "#f5f2ec")
         text(78, 1062, "Share of budgets", 29, serif=True)
         text(328, 1062, "and average payouts in each cell", 27, muted)
-        text(899, 1062, "9-seat party", 30, blue, serif=True)
+        text(899, 1062, "9-seat party", 30, small_ink, serif=True)
         text(1088, 1062, "/", 28, muted, "middle")
         text(1116, 1062, "other 45-seat party", 30, parliaments[3], serif=True)
         text(58, 1122, "Human players from Fréchette, Kagel & Morelli (2005). AI games by Machines of Power.", 22, muted)

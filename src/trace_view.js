@@ -173,7 +173,7 @@ function openTrace(index) {
   byId('later').disabled=at===hits.length-1
   const box=byId('choice')
   box.replaceChildren()
-  box.style.borderLeftColor=['var(--blue)','var(--rust)','var(--green)'][t.player]
+  box.style.borderLeftColor=['var(--ink-mark)','var(--umber)','var(--graphite)'][t.player]
   if (!round) {box.append(node('p','No final agreement recorded. This game is excluded from the averages.','warning'));display('reasoning');return}
   if (t.error) box.append(node('p','Attempt '+t.attempt+' discarded · '+t.error,'warning'))
   else if (t.kind==='proposal') {

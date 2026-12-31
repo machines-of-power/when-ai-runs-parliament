@@ -8,15 +8,13 @@ from statistics import fmean
 from .analyze import measure
 from .chamber import SEATS
 from .coalitions import split_by_role
+from .palette import COHORTS as COLOR, CURVES, INK, SEAT_MARKS, SILVER as RULE, GRAPHITE as TONE
 
-HUMAN = "#006857"
-AI = "#1557a4"
 LABEL = {
     "human": "Human players",
     "qwen": "Qwen4",
     "muse": "Muse Glimmer",
 }
-COLOR = {"human": HUMAN, "qwen": AI, "muse": "#a33e0a"}
 RELEASE = {
     "qwen": "Qwen4 35B-A3B",
     "muse": "Muse Glimmer 1.5 30B",
@@ -27,9 +25,6 @@ def credits(keys):
     return " + ".join(RELEASE[k] for k in keys if k != "human")
 
 
-INK = "#1B2429"
-TONE = "#48575C"
-RULE = "#D1DBDA"
 BANDWIDTH = 1.15  # dollars
 BUDGET = 30
 GAMSON = BUDGET * 9 / (45 + 9)
@@ -116,7 +111,6 @@ def curves_svg(title, frequencies, curves, keys, mobile=False, role="nine"):
         explanations[:2] = [("Baron–Ferejohn", amount, INK, note)]
         H -= 44 if mobile else 36
     num_predictions = len(explanations) - len(keys)
-    gradient = f"shade{role}{keys[-1]}{len(keys)}"
     left, right, top, bottom = (39, 356, 133, 313) if mobile else (79, 1003, 176, 435)
     upper = max(20, 5 * ceil(max(map(max, curves)) / 5))
     scale = (bottom - top) / upper
@@ -131,13 +125,8 @@ def curves_svg(title, frequencies, curves, keys, mobile=False, role="nine"):
     s = [
         f'''<svg class="{key}" data-left="{left}" data-right="{right}" data-top="{top}" data-base="{bottom}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="Plex, sans-serif" fill="{INK}" role="img" aria-label="{title} {prediction} {summary}">
     <rect width="100%" height="100%" fill="#ffffff"/>
-    <defs>'''
+    '''
     ]
-    for j, color in enumerate(colors):
-        s.append(
-            f'<linearGradient x1="0" x2="0" y1="0" y2="1" id="{gradient}{key}{j}"><stop offset="0" stop-color="{color}" stop-opacity=".28"/><stop offset="1" stop-color="{color}" stop-opacity=".075"/></linearGradient>'
-        )
-    s.append("</defs>")
 
     def txt(
         u, v, label, size, color=INK, anchor="start", serif=False, bold=False, extra=""
@@ -164,9 +153,9 @@ def curves_svg(title, frequencies, curves, keys, mobile=False, role="nine"):
     def hemi(cx, cy, factor):
         s.append(f'<g transform="translate({cx} {cy}) scale({factor})">')
         for seat, col in [
-            (SEATS[:45], "#7d8b90"),
-            (SEATS[45:54], "#AD5819"),
-            (SEATS[54:], "#46565d"),
+            (SEATS[:45], SEAT_MARKS[2]),
+            (SEATS[45:54], SEAT_MARKS[0]),
+            (SEATS[54:], SEAT_MARKS[1]),
         ]:
             s.append(f'<g fill="{col}">' + "".join(seat) + "</g>")
         txt(165, 144, "99" if role in ROLES else "9", 45, INK, "middle", True)
@@ -193,9 +182,11 @@ def curves_svg(title, frequencies, curves, keys, mobile=False, role="nine"):
     for j, (name, _, _) in enumerate(observed):
         tx = margin + j * ((W - 2 * margin) / len(keys))
         ty = 105 if mobile else 148
-        circle(tx + 5, ty - 4, 4.2 if mobile else 6, colors[j])
+        dash = CURVES[keys[j]]
+        path(f"M{tx} {ty-4}h{16 if mobile else 32}", colors[j], 2.5 if mobile else 3.6,
+             extra=f'stroke-linecap="round" stroke-dasharray="{dash}"')
         txt(
-            tx + (13 if mobile else 20),
+            tx + (21 if mobile else 41),
             ty,
             name,
             12.5 if mobile else 19,
@@ -203,7 +194,7 @@ def curves_svg(title, frequencies, curves, keys, mobile=False, role="nine"):
             bold=True,
         )
         txt(
-            tx + (13 if mobile else 20),
+            tx + (21 if mobile else 41),
             ty + (14 if mobile else 19),
             f"{sum(frequencies[j].values())} deals",
             11 if mobile else 15,
@@ -226,7 +217,7 @@ def curves_svg(title, frequencies, curves, keys, mobile=False, role="nine"):
             linepath + f"L{right} {bottom}H{left}Z",
             "none",
             0,
-            f"url(#{gradient}{key}{i})",
+            colors[i], extra='fill-opacity=".07"',
         )
         lines.append(linepath)
     for j in reversed(range(len(keys))):
@@ -234,9 +225,9 @@ def curves_svg(title, frequencies, curves, keys, mobile=False, role="nine"):
             lines[j],
             colors[j],
             2.2 if mobile else 3.6,
-            extra='stroke-linejoin="round" stroke-linecap="round"',
+            extra=f'stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{CURVES[keys[j]]}"',
         )
-    line(left, bottom, right, bottom, "#829097", 0.9)
+    line(left, bottom, right, bottom, "#686b6c", 0.9)
     for amt in range(0, 31, 5):
         line(x(amt), bottom, x(amt), bottom + 5, TONE)
         txt(
@@ -292,7 +283,7 @@ def curves_svg(title, frequencies, curves, keys, mobile=False, role="nine"):
         tip = a0 + (a1 - a0) * v / max(item[1] for item in explanations)
         txt(margin, ry, label, 13 if mobile else 18, color, bold=True)
         b0 = ry - (4.4 if mobile else 6.2)
-        line(a0, b0, a1, b0, "#d9dfe1", 1.5)
+        line(a0, b0, a1, b0, "#c7c8c5", 1.5)
         line(a0, b0, tip, b0, color, 1.8 if mobile else 2.4)
         if j < num_predictions:
             q = 5.1 if mobile else 6.6
@@ -321,7 +312,7 @@ def curves_svg(title, frequencies, curves, keys, mobile=False, role="nine"):
                 ry + (25 if mobile else 21),
                 W - margin,
                 ry + (25 if mobile else 21),
-                "#dae1e2",
+                "#c7c8c5",
                 0.85,
             )
     line(margin, H - (52 if mobile else 43), W - margin, H - (52 if mobile else 43))
@@ -377,7 +368,7 @@ def bins_svg(title, frequencies, keys, phone=False, role="nine"):
     size = 11 if phone else 16
     bits = [
         f'''<svg class="{key}" data-left="{L}" data-right="{L + 30 * dx}" data-top="{base - scale * upper}" data-base="{base}" xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Plex, sans-serif" fill="{ink}" font-size="{size}" aria-label="{title}. Final payout, rounded to the nearest dollar. {summary}." role="img">
- <defs><pattern id="{hatch}" patternUnits="userSpaceOnUse" width="5" height="5"><rect width="5" height="5" fill="#27292e"/><path d="M0 5L5 0" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></pattern></defs>
+ <defs><pattern id="{hatch}" patternUnits="userSpaceOnUse" width="5" height="5"><rect width="5" height="5" fill="#191a1b"/><path d="M0 5L5 0" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></pattern></defs>
  <rect width="100%" height="100%" fill="white"/>'''
     ]
 
@@ -386,7 +377,7 @@ def bins_svg(title, frequencies, keys, phone=False, role="nine"):
             f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{f}" fill="{c}" {extra}>{t}</text>'
         )
 
-    def line(x, y, to, dy, c="#d5dcdf", etc=""):
+    def line(x, y, to, dy, c="#c7c8c5", etc=""):
         bits.append(f'<path d="M{x} {y}L{to} {dy}" stroke="{c}" {etc}/>')
 
     def rect(x, y, w, h, c):
@@ -405,7 +396,7 @@ def bins_svg(title, frequencies, keys, phone=False, role="nine"):
         43 if phone else 67,
         "Share of deals by final payout from the $30 budget",
         12 if phone else 19,
-        "#465158",
+        "#515556",
     )
     if paired:
         text(
@@ -418,7 +409,7 @@ def bins_svg(title, frequencies, keys, phone=False, role="nine"):
             'font-weight="600"',
         )
     if not phone:
-        text(r, 66, "Payouts rounded to the nearest dollar", 16, "#525a62", "end")
+        text(r, 66, "Payouts rounded to the nearest dollar", 16, "#515556", "end")
     legy = 69 if phone else 101
     legend = [
         (COLOR[k], f"{LABEL[k]} · {n}" + ("" if phone else " deals"))
@@ -448,10 +439,10 @@ def bins_svg(title, frequencies, keys, phone=False, role="nine"):
             y + (3 if phone else 5),
             str(v) + "%",
             size,
-            "#545d65",
+            "#515556",
             "end",
         )
-        line(left, y, end, y, "#b8c0c4" if not v else "#dce1e4")
+        line(left, y, end, y, "#9a9b97" if not v else "#c7c8c5")
     for i in range(31):
         xx = L + i * dx
         values = [f[i] * 100 for f in fractions]
@@ -510,7 +501,7 @@ def bins_svg(title, frequencies, keys, phone=False, role="nine"):
         if i % 5 == 0 or i == 3 or (not phone and i in [8, 12, 18, 22, 27]):
             text(xx, base + (16 if phone else 24), f"${i}", size, ink, "middle")
         else:
-            line(xx, base + 1, xx, base + 5, "#8a9196")
+            line(xx, base + 1, xx, base + 5, "#686b6c")
 
     if phone:
         text(
@@ -527,9 +518,9 @@ def bins_svg(title, frequencies, keys, phone=False, role="nine"):
             350,
             "First-time human players · Fréchette, Kagel &amp; Morelli (2005)",
             10,
-            "#505861",
+            "#515556",
         )
-        text(9, 362, credits(keys), 10, "#505861")
+        text(9, 362, credits(keys), 10, "#515556")
     else:
         text(480, 460, "Final payout" if role in ROLES else "Final share of the nine-seat party", 17, ink, "middle")
         line(24, 479, r, 479)
@@ -538,7 +529,7 @@ def bins_svg(title, frequencies, keys, phone=False, role="nine"):
             502,
             "First-time human players · Fréchette, Kagel &amp; Morelli (2005)",
             15,
-            "#505861",
+            "#515556",
         )
-        text(r, 502, credits(keys), 15, "#505861", "end")
+        text(r, 502, credits(keys), 15, "#515556", "end")
     return "".join(bits) + "</svg>"

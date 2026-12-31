@@ -6,7 +6,7 @@ from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
 
-from src import analyze, book, payouts, replications, coalitions
+from src import analyze, book, payouts, replications, coalitions, palette
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,6 +19,17 @@ class Notebook(unittest.TestCase):
         cls.groups = {g['group']: g for g in data['groups']}
         cls.offers = data['offers']
         cls.lottery = [coalitions.random_partner(g) for g in cls.groups['muse']['rows']]
+
+    def test_figure_keys(self):
+        # The same three line styles distinguish the curves in grayscale.
+        self.assertEqual(len(set(palette.CURVES.values())), 3)
+        for dash in palette.CURVES.values():
+            self.assertIn(f'stroke-dasharray="{dash}"', self.html)
+        for group, split in [('qwen', 2), ('muse', 0)]:
+            key = f'data-rival="{group}" data-split="{split}" data-inverse="1"'
+            self.assertEqual(self.html.count(key), 2)  # desktop and phone
+        seats = json.dumps(palette.SEAT_MARKS, separators=(',', ':'))
+        self.assertIn(f'"seats":{seats}', self.html)
 
     def test_html_and_averages(self):
         self.assertEqual(self.html, (ROOT / 'notebook.html').read_text())

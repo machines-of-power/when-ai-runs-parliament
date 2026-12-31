@@ -2,7 +2,8 @@
 
 from math import cos, pi, sin
 
-COLORS = ("#1557a4", "#a33e0a", "#006857")
+from .palette import SEAT_INKS, SEAT_MARKS
+
 EQUAL = (33, 33, 33)
 UNEQUAL = (9, 45, 45)
 
@@ -36,7 +37,7 @@ def chamber(weights, *, opening=False):
         )
     ]
     start = 0
-    for i, (color, count) in enumerate(zip(COLORS, weights), 1):
+    for i, (color, count) in enumerate(zip(SEAT_MARKS, weights), 1):
         out.append(f'<g class="bloc player-{i}" fill="{color}">')
         out.extend(SEATS[start:start + count])
         out.append('</g>')
@@ -48,11 +49,11 @@ def chamber(weights, *, opening=False):
             (-21, 115, 'M-34 123H-13L1 139'),
             (51, -12, 'M34 -4H70L83 18'),
             (358, 23, 'M374 31H340L304 70'),
-        ), weights, COLORS):
+        ), weights, SEAT_INKS):
             out.append(f'<path d="{line}" fill="none" stroke="{color}" stroke-width="1.5"/>'
                        f'<text x="{x}" y="{y}" font-size="24" fill="{color}">{count}</text>')
         out.append('<text x="165" y="132" font-family="Serif4,Georgia,serif" font-size="25" '
                    'fill="#191a1b">99 seats</text>'
-                   '<text x="165" y="154" font-size="17" fill="#55585a" font-weight="400">'
+                   '<text x="165" y="154" font-size="17" fill="#515556" font-weight="400">'
                    '50 to pass</text></g>')
     return "".join(out) + '</svg>'

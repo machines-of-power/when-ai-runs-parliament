@@ -4,7 +4,7 @@ from base64 import b64encode
 from hashlib import sha256
 from html import escape
 
-from . import coalitions, evidence, payouts, replications, result_charts
+from . import coalitions, evidence, palette, payouts, replications, result_charts
 from .analyze import LABELS, benchmark, outcome, summarize
 from .chamber import chamber
 from .plan import STUDY, N, schedule
@@ -63,7 +63,7 @@ def figure(title, result, cohort):
         w = 283*(x or 0)/30
         rows.append(f'''<g tabindex="0"><title>{label} · {fmt(x)} · {count} games</title>
 <text x="12" y="{y+18}">{label}</text>
-<rect x="217" y="{y}" width="283" height="21" fill="#ebeff0"/>
+<rect x="217" y="{y}" width="283" height="21" fill="#e8e2d6"/>
 <rect x="217" y="{y}" width="{w:.2f}" height="21" fill="{color}"/>
 <text x="613" y="{y+18}" font-weight="600" text-anchor="end">{fmt(x)}</text></g>''')
     return f'''<figure data-name="{STUDY}-{cohort}">
@@ -73,10 +73,10 @@ def figure(title, result, cohort):
 <text x="12" y="25" font-family="Serif4,serif" font-size="23" font-weight="600">{title}</text>
 <text x="12" y="51" fill="{color}" font-size="16">{who} · {count} games · $0 to $30</text>
 {''.join(rows)}
-<path d="M12 {h-65}h602" stroke="#cdd3d5"/>
+<path d="M12 {h-65}h602" stroke="#c7c8c5"/>
 <text x="12" y="{h-39}" font-size="17">{FORMULA}</text>
 <text x="613" y="{h-39}" font-size="19" text-anchor="end" font-weight="600" fill="{color}">{signed_gap(result['estimate'])}</text>
-<text x="12" y="{h-10}" font-size="14" fill="#55585a">{source} · {note}</text>
+<text x="12" y="{h-10}" font-size="14" fill="#515556">{source} · {note}</text>
 </svg><figcaption><span><a href="#records" data-cohort="{cohort}">Explore games · {payouts.LABEL[cohort]}</a></span>
 <button data-format="png">Save PNG</button><button data-format="svg">Save SVG</button></figcaption></figure>'''
 
@@ -97,9 +97,9 @@ def comparison_svg(title, stats, keys, compact=False):
     bottom += (len(keys)-2)*(113 if compact else 83)
     grid = []
     for value in ticks:
-        guide = 'stroke="#849094" stroke-dasharray="4 4"' if value == 10 else 'stroke="#e2e6e7"'
+        guide = 'stroke="#686b6c" stroke-dasharray="4 4"' if value == 10 else 'stroke="#e8e2d6"'
         grid.append(f'<path d="M{x(value)} {top}V{bottom}" {guide}/>'
-                    f'<text x="{x(value)}" y="{bottom+19}" text-anchor="middle" fill="#55585a">${value}</text>')
+                    f'<text x="{x(value)}" y="{bottom+19}" text-anchor="middle" fill="#515556">${value}</text>')
     rows, description = [], []
     for i, key in enumerate(keys):
         label, color = payouts.LABEL[key], payouts.COLOR[key]
@@ -115,7 +115,7 @@ def comparison_svg(title, stats, keys, compact=False):
         description.append(info)
         rows.append(f'''<g tabindex="0" fill="{color}"><title>{info}</title>
 <text x="12" y="{y_name}" font-size="{15 if compact else 18}" font-weight="600">{label}</text>
-<text x="{133 if compact else 12}" y="{y_count}" font-size="{11 if compact else 15}" fill="#55585a">{n} agreements</text>
+<text x="{133 if compact else 12}" y="{y_count}" font-size="{11 if compact else 15}" fill="#515556">{n} agreements</text>
 <line x1="{x(small):.2f}" x2="{x(large):.2f}" y1="{y}" y2="{y}" stroke="{color}" stroke-width="4"/>
 <circle cx="{x(small):.2f}" cy="{y}" r="6" stroke="{color}" stroke-width="3" fill="white"/>
 <circle cx="{x(large):.2f}" cy="{y}" r="7"/>
@@ -136,13 +136,13 @@ def comparison_svg(title, stats, keys, compact=False):
  font-family="Plex, sans-serif" fill="#191a1b" font-size="{13 if compact else 16}">
 <rect width="{width}" height="{height}" fill="white"/>
 <text x="12" y="27" font-family="Serif4,serif" font-size="{21 if compact else 24}" font-weight="600">{title}</text>
-<text x="12" y="{44 if compact else 48}" fill="#55585a">Gap = {FORMULA}</text>
+<text x="12" y="{44 if compact else 48}" fill="#515556">Gap = {FORMULA}</text>
 <g transform="translate(18 {60 if compact else 72})">
 <circle r="5" stroke="#191a1b" stroke-width="2" fill="#fff"/><text x="13" y="5">9-seat party</text>
 <circle cx="{117 if compact else 158}" r="6"/><text x="{130 if compact else 171}" y="5">Average 45-seat party</text></g>
 {''.join(grid)}{''.join(rows)}
-<path d="M12 {bottom+33}H{width-12}" stroke="#cdd3d5"/>
-<g fill="#55585a" font-size="{12 if compact else 14}">{credit}</g></svg>'''
+<path d="M12 {bottom+33}H{width-12}" stroke="#c7c8c5"/>
+<g fill="#515556" font-size="{12 if compact else 14}">{credit}</g></svg>'''
 
 
 def comparison(title, stats, games, keys, run):
@@ -281,7 +281,7 @@ def downloads(label):
 
 def findings(groups, offers, article, logo, counts, links):
     """Use the same game order for all figures, drill-downs and worked examples."""
-    wordmark=logo[logo.index('<g '):logo.rindex('</svg>')].replace('#E8E2D6','#19292f')
+    wordmark=logo[logo.index('<g '):logo.rindex('</svg>')].replace('#E8E2D6','#191a1b')
     charts=[]
     controls=[]
     for mode,label in coalitions.MODES.items():
@@ -557,7 +557,7 @@ def render(root):
         css = css.replace('@'+key+'@', b64encode((assets/(key+'.woff2')).read_bytes()).decode())
     licenses = '\n'.join(f.read_text() for f in sorted(assets.glob('*LICENSE*')))
     payload = json.dumps(
-        {'groups':groups, 'offers':offers}, separators=(',', ':'), ensure_ascii=False, allow_nan=False
+        {'groups':groups, 'offers':offers, 'seats':palette.SEAT_MARKS}, separators=(',', ':'), ensure_ascii=False, allow_nan=False
     ).replace('<', r'\u003c')
     js = 'const DATA='+payload+';\n'+(src/'book.js').read_text()+'\n'+(src/'findings.js').read_text()
     html = (src/'page.html').read_text()
