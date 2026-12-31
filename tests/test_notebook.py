@@ -135,7 +135,8 @@ class Notebook(unittest.TestCase):
         results = self.html.split('<section id="results">')[1]
         self.assertIn('What happens when AI runs parliament?', self.html)
         self.assertEqual(results.split('<figure data-name="')[1].split('"')[0], "rival-payoffs")
-        self.assertIn("345 of 1,440 (24.0%)", results)
+        self.assertIn("1,148 of 1,276", results)
+        self.assertIn("1,326 of 1,327", results)
         expected = {
             "human": (81, [16,16,14,6], (15,15,0), 35),
             "qwen": (716, [608,605,522,200], (10,10,10), 200),
@@ -305,7 +306,8 @@ class Notebook(unittest.TestCase):
         self.assertEqual([r for r in offers if r[-1]], [(664, 1, 10.01, 0.01)])
         self.assertNotEqual(self.groups['muse']['rows'][663]['rounds'][0]['drawn'], 0)
         self.assertIn('1,439 of 1,440', self.html)
-        self.assertIn('1,107 of 1,440 (76.9%)', self.html)
+        self.assertIn('1,326 (99.9%)', self.html)
+        self.assertIn('1,148 (90.0%)', self.html)
         self.assertIn('data-model="muse" data-number="664"', self.html)
 
     def test_payouts_and_partner_lottery(self):

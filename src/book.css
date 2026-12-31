@@ -301,3 +301,11 @@ blockquote.muse{border-color:var(--umber)}blockquote.qwen{border-color:var(--ink
 main .trace-cite{margin:-.65rem 0 1.5rem;font:14px/1.5 var(--sans)}
 .trace-cite a{color:var(--muted);text-underline-offset:3px}
 .trace-cite a:hover,.trace-cite a:focus{color:var(--ink)}
+
+.strategy-review mark,#conclusion mark,.caption a mark{background-color:#fff29a;color:inherit}
+.strategy-review table{width:100%;border-collapse:collapse;font:16px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.strategy-review :is(th,td){padding:9px 4px;border-bottom:1px solid var(--rule);text-align:right}
+.strategy-review tr>:first-child{text-align:left;width:51%}
+.strategy-review tbody th{font-weight:400}
+.strategy-review thead th{border-color:var(--ink)}
+@media(max-width:600px){.strategy-review table{font-size:14px}.strategy-review tr>:first-child{width:44%}.strategy-review :is(th,td){padding:7px 2px}}

@@ -27,6 +27,7 @@ trace-explorer.html
 !/data/muse.json.gz
 !/data/README.md
 !/data/trace-flags.csv.gz
+!/data/strategy-review.csv.gz
 !/data/sample-traces/
 /data/sample-traces/*
 !/data/sample-traces/README.md

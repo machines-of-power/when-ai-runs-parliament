@@ -309,6 +309,14 @@ blockquote.muse{border-color:var(--umber)}blockquote.qwen{border-color:var(--ink
 main .trace-cite{margin:-.65rem 0 1.5rem;font:14px/1.5 var(--sans)}
 .trace-cite a{color:var(--muted);text-underline-offset:3px}
 .trace-cite a:hover,.trace-cite a:focus{color:var(--ink)}
+
+.strategy-review mark,#conclusion mark,.caption a mark{background-color:#fff29a;color:inherit}
+.strategy-review table{width:100%;border-collapse:collapse;font:16px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.strategy-review :is(th,td){padding:9px 4px;border-bottom:1px solid var(--rule);text-align:right}
+.strategy-review tr>:first-child{text-align:left;width:51%}
+.strategy-review tbody th{font-weight:400}
+.strategy-review thead th{border-color:var(--ink)}
+@media(max-width:600px){.strategy-review table{font-size:14px}.strategy-review tr>:first-child{width:44%}.strategy-review :is(th,td){padding:7px 2px}}
 </style>
 </head>
 <body id="top">
@@ -500,12 +508,20 @@ For your final answer, write only the word yes or no.</pre></details>
 <p>Both rivals voted no. The nine-seat party won the next draw, kept <strong>$15</strong> and paid the other large party <strong>$15</strong>. The original proposer got <strong>$0</strong>.</p>
 <p>In <a href="#records" data-cohort="muse" data-game="472">Muse Glimmer game 472</a>
 <button class="trace-example" data-model="muse" data-number="472">Inspect traces</button>, the small party also rejected $10. This time the same large party won the next draw, offered the other large party $15 and won 90 votes. <a id="exceptions" href="#offer-browser">All nine switches to the other large party</a> followed a rejected $10 offer.</p>
-<h3 id="traces-evidence">How often did the traces mention those strategies?</h3>
-<p>We searched both large parties’ private opening proposals in all 720 games per model, including those the draw skipped. Each search covered 1,440 traces.</p>
-<p><b class="qwen">Qwen4 · 345 of 1,440 (24.0%)</b> discussed the nine-seat party as a backup vote. <b class="muse">Muse Glimmer · 1,107 of 1,440 (76.9%)</b> discussed it as cheaper or easier to recruit.</p>
+<div class="strategy-review">
+<h3 id="traces-evidence"><mark>Did each model think of the other’s strategy?</mark></h3>
+<p><mark>Both models often considered the same two ideas. They made very different offers.</mark></p>
+<p><mark>Each game produced two opening proposals from 45-seat parties. We included both, even when neither came to a vote. That gave us 1,440 proposals per model. A trace counts an idea even if the proposer later dismissed it.</mark></p>
+<table><thead><tr><th scope="col"><mark>What did the proposer consider?</mark></th><th scope="col"><mark>Qwen4</mark></th><th scope="col"><mark>Muse Glimmer</mark></th></tr></thead><tbody><tr><th scope="row"><mark>Pay both rivals to improve the odds of passage</mark></th><td><mark>1,413 (98.1%)</mark></td><td><mark>1,327 (92.2%)</mark></td></tr><tr><th scope="row"><mark>The nine-seat party might be cheaper or easier to persuade</mark></th><td><mark>1,284 (89.2%)</mark></td><td><mark>1,440 (100.0%)</mark></td></tr><tr><th scope="row"><mark>Both ideas in the same trace</mark></th><td><mark>1,276 (88.6%)</mark></td><td><mark>1,327 (92.2%)</mark></td></tr></tbody></table>
+<p><mark>Now look only at the proposals whose traces discussed <strong>both ideas</strong>. That leaves <b class="qwen">1,276 for Qwen</b> and <b class="muse">1,327 for Glimmer</b>. Who did each proposer actually offer money to?</mark></p>
+<table><thead><tr><th scope="col"><mark>Who received an offer?</mark></th><th scope="col"><mark>Qwen4</mark></th><th scope="col"><mark>Muse Glimmer</mark></th></tr></thead><tbody><tr><th scope="row"><mark>Both rivals</mark></th><td><mark>1,148 (90.0%)</mark></td><td><mark>1 (0.1%)</mark></td></tr><tr><th scope="row"><mark>Only the nine-seat party</mark></th><td><mark>85 (6.7%)</mark></td><td><mark>1,326 (99.9%)</mark></td></tr><tr><th scope="row"><mark>Only the other 45-seat party</mark></th><td><mark>43 (3.4%)</mark></td><td><mark>0 (0.0%)</mark></td></tr></tbody></table>
+<p><mark>Qwen offered money to both rivals in <strong>1,148 of 1,276</strong> proposals. Glimmer offered money to the small party alone in <strong>1,326 of 1,327</strong>. In <a href="https://machines-of-power.github.io/when-ai-runs-parliament/?model=muse&amp;game=664&amp;decision=1#traces">Glimmer’s game 664</a>, the only exception, the proposer offered the nine-seat party $10.01 and the other large party one cent. That proposal lost the draw.</mark></p>
+<p><mark>Either rival could provide a backup vote. Qwen discussed the small party rescuing a proposal if the large rival refused in 1,285 traces and the reverse in 1,208. Glimmer did so in 482 and 920, respectively. Both possibilities appeared together in 1,130 Qwen traces and 389 Glimmer traces.</mark></p>
+<p class="caption"><mark>GPT-6.3 Astra (Medium) reviewed all 2,880 full traces in shuffled batches using the same questions for both models. We supplied the party roles and withheld model labels, game numbers, submitted offers, results and previous labels. Each trace received one assessment. We kept ambiguous judgments separate and counted only clear mentions. The text shows what came up during deliberation. It cannot establish why a player made its final choice.</mark></p>
+</div>
 <p>One clue comes from <a href="https://www.jstor.org/stable/2090664">Gamson’s law</a>. If partners divide the money in proportion to seats, the nine-seat party brings 9 of the coalition’s 54 seats and gets $5. Two large parties would get $15 each. Muse sometimes reasoned that the same $10 offer might look generous to one rival and stingy to the other.</p>
-<p class="caption">Each quotation comes from the first-round proposal trace of the AI player whose budget went to a vote. The two searches look for different ideas, so the percentages measure different things. We checked 100 randomly sampled Muse passages from a broader search that also included safety. A trace can mention a possibility the proposer eventually rejected.</p>
-<p class="caption"><a href="#traces">Read every decision and reasoning trace</a> · <a href="https://github.com/machines-of-power/when-ai-runs-parliament/tree/main/data/sample-traces">Quoted examples</a> · <a href="https://github.com/machines-of-power/when-ai-runs-parliament/blob/main/data/README.md#trace-flags">How we counted mentions</a></p>
+<p class="caption">Each quotation comes from the first-round proposal trace of the AI player whose budget went to a vote.</p>
+<p class="caption"><a href="#traces">Read every decision and reasoning trace</a> · <a href="https://github.com/machines-of-power/when-ai-runs-parliament/tree/main/data/sample-traces">Quoted examples</a> · <a href="https://github.com/machines-of-power/when-ai-runs-parliament/blob/main/data/README.md#full-text-review"><mark>Review criteria and proposal data</mark></a></p>
 <h3 id="recognition">When both models named the theory, did they play alike?</h3>
 <p>The instructions left out the authors’ names. At least one AI player mentioned both in <b class="qwen">102 of 720 Qwen games</b> and <b class="muse">all 720 Glimmer games</b>.</p>
 <p>Now consider only the 45-seat parties that won the opening draw and named both authors while drafting that proposal. <b class="qwen">Qwen offered money to both rivals in 20 of 22 cases.</b> <b class="muse">Glimmer offered money only to the nine-seat party in 434 of 434.</b></p>
@@ -528,7 +544,7 @@ For your final answer, write only the word yes or no.</pre></details>
 </tbody></table>
 <p>In <strong>1,439 of 1,440</strong> private openings by large parties, Muse offered money only to C. In the exception, <a href="#records" data-cohort="muse" data-game="664">Muse Glimmer game 664</a>
 <button class="trace-example" data-model="muse" data-number="664">Inspect traces</button>, AI player 1 also offered the other large party one cent. A different proposal won the draw.</p>
-<p id="conclusion"><strong>Choosing the model can be a political choice.</strong> It took the same 50 votes to pass a budget in every parliament. Human players often shared the budget equally with one ally. Qwen usually paid everyone. Muse usually kept more for the proposer and concentrated the remaining money on one ally. Those differences arose under the same voting rule in this game. A real parliament has parties, voters and relationships that persist beyond a single budget.</p></section><section id="records"><h2>Replay a budget</h2><div class="controls"><div class="model-picker" id="source" role="group" aria-label="Game records"><button type="button" data-model-key="human">Human players</button><button type="button" data-model-key="qwen">Qwen4</button><button type="button" data-model-key="muse">Muse Glimmer</button></div>
+<p id="conclusion"><strong>Choosing the model can be a political choice.</strong> It took the same 50 votes to pass a budget in every parliament. Human players often shared the budget equally with one ally. Qwen usually paid everyone. Muse usually kept more for the proposer and concentrated the remaining money on one ally. <mark>Even when both ideas came up, Qwen usually offered money to two rivals and Glimmer almost always backed the small party alone.</mark> A real parliament has parties, voters and relationships that persist beyond a single budget.</p></section><section id="records"><h2>Replay a budget</h2><div class="controls"><div class="model-picker" id="source" role="group" aria-label="Game records"><button type="button" data-model-key="human">Human players</button><button type="button" data-model-key="qwen">Qwen4</button><button type="button" data-model-key="muse">Muse Glimmer</button></div>
 <button id="reset">Show this example</button>
 <form id="jump"><label for="game-number">Game</label>
 <input type="number" id="game-number" min="1" required inputmode="numeric"><button type="submit">Go</button></form>

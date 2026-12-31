@@ -13,6 +13,12 @@ Two parties have 45 seats each. A third has nine. Any two can pass a $30 budget.
 
 The prediction gives probabilities. Each other row counts budgets. These are **final agreements**, including budgets that passed after a rejection. The human records come from [Fréchette, Kagel and Morelli (2005)](https://gfrechette.com/print/Frechette_2005b.pdf), condition B, first-time players.
 
+## When both strategies came up
+
+The [full-text review](data/README.md#full-text-review) covered 2,880 opening proposals by 45-seat parties, including those that lost the draw. Both models often discussed paying both rivals to improve the odds of passage and the possibility that the small party would be easier to persuade.
+
+Among proposals that discussed **both ideas**, Qwen offered money to both rivals in **1,148 of 1,276 (90.0%)**. Glimmer offered money to the nine-seat party alone in **1,326 of 1,327 (99.9%)**. In [the exception](https://machines-of-power.github.io/when-ai-runs-parliament/?model=muse&game=664&decision=1#traces), the other large party got an offer of one cent. That proposal lost the draw.
+
 ## Read the decisions
 
 The [trace explorer](https://machines-of-power.github.io/when-ai-runs-parliament/#traces) covers all 1,440 AI games. Choose a model and game, then a player’s proposal or vote. Open the prompt to see the information that player received. Read the answer and reasoning alongside it. Each response has its own link.
@@ -32,6 +38,7 @@ Run from the repository root with Python 3.9+ on macOS or Linux. Only the standa
 ```sh
 python3 -B -m src.analyze
 python3 -B -m src.replications
+python3 -B -m src.strategy_review
 python3 -B -m src.evidence
 python3 -B -m src.journals
 python3 -B -m src.recount_traces
@@ -39,7 +46,7 @@ python3 -B build.py --check
 python3 -B -m unittest discover -s tests
 ```
 
-The [journal check](src/journals.py) replays the full runs, including unsuccessful attempts. The [trace check](src/recount_traces.py) repeats the searches and checks all 2,880 classification rows. See the [archive guide](data/decisions/) for offline browsing.
+The [journal check](src/journals.py) replays the full runs, including unsuccessful attempts. The [strategy check](src/strategy_review.py) matches the review to submitted offers and checks every citation against the archived traces. It uses saved judgments. The [earlier search](src/recount_traces.py) remains available to check references to the theory and reproduce the historical keyword counts. See the [archive guide](data/decisions/) for offline browsing.
 
 Run `python3 -B build.py` to rebuild [notebook.html](notebook.html). The [renderer](src/book.py) combines the [study text](research/article.json), [game records](data/), [coalition counts](src/coalitions.py) and [trace flags](src/evidence.py).
 

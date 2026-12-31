@@ -26,7 +26,45 @@ The [coalition chart](../src/coalitions.py) uses only proposals selected by the 
 
 The distribution comparison uses Wasserstein distance in dollars. It pairs sorted payouts to the nine-seat party with the same quantiles of each benchmark. Baron–Ferejohn puts equal weight on $0, $10 and $20. The Gamson benchmark gives $5 and the equal-split benchmark gives $10 in every game. The notebook charts smooth the observed payouts for display only.
 
+## Full-text review
+
+[Download the 2,880 classifications, offers and cited passages](strategy-review.csv.gz) · [Read the verification code](../src/strategy_review.py) · [View the notebook tables](https://machines-of-power.github.io/when-ai-runs-parliament/#traces-evidence)
+
+Each model played 720 games. In each game both 45-seat parties privately submitted opening proposals. The review includes both, even if the draw skipped them, the vote failed or the game never produced a recorded agreement. These are opening offers. The main chart counts budgets that passed.
+
+### Which ideas came up?
+
+GPT-6.3 Astra on Medium reviewed complete traces in shuffled batches. Reviewers saw the proposer's role, the rivals’ seats and the recorded text. We withheld model labels, game numbers, votes, submitted amounts, outcomes and previous classifications. The text itself can mention a model or a proposed split. There was no keyword filter. Reviewers used the same four questions for both models. The [first 70 reviews](../research/rubric.txt) returned excerpts. The [remaining 2,810](../research/numbered-rubric.txt) cited lines, which we extracted from the original records.
+
+| Idea considered | Qwen4 yes | Glimmer yes | Qwen4 uncertain | Glimmer uncertain |
+|---|---:|---:|---:|---:|
+| S · The small party could rescue the proposal if the other large party refused | 1,285 | 482 | 11 | 14 |
+| L · The other large party could rescue it if the small party refused | 1,208 | 920 | 7 | 51 |
+| D · Paying both could improve the chances of passage | 1,413 | 1,327 | 2 | 17 |
+| C · The small party might accept less or be easier to persuade | 1,284 | 1,440 | 33 | 0 |
+
+Each column uses 1,440 proposals per model. A yes includes ideas that the proposer later dismissed. S and L can overlap. Qwen discussed both directions in 1,130 traces and Glimmer in 389. A contingency alone does not establish that the proposer paid both parties as insurance.
+
+### What did the proposer offer when both D and C appeared?
+
+| Rival offered at least one cent | Qwen4 | Muse Glimmer |
+|---|---:|---:|
+| Both | 1,148 (90.0%) | 1 (0.1%) |
+| Nine-seat party alone | 85 (6.7%) | 1,326 (99.9%) |
+| Other 45-seat party alone | 43 (3.4%) | 0 (0.0%) |
+| Total | 1,276 | 1,327 |
+
+The two groups were selected separately. The same game number need not appear in both. Percentages are rounded independently. This exploratory comparison describes what appeared in the text and which offer followed. It cannot identify the cause of a decision. Each trace received one assessment. We did not measure agreement between independent reviewers.
+
+### How to check a record
+
+Join on `model`, `game` and `proposer` (one-based). The `small` and `other_large` fields give the other players’ positions. The four labels are `small_backup` (S), `large_backup` (L), `two_way_hedge` (D) and `small_cheaper_or_easier` (C). Y means considered, N means absent and U means uncertain. Only Y counts toward a positive result. All 124 traces with at least one U remain in the data. The three dollar amounts describe offers before voting, excluding the participation fee.
+
+In `passages`, [SD, L42] means line 42 of the original reasoning text supports S and D. N marks an example from an all-negative record. `reading` and `review_batch` are anonymous record and batch identifiers. `trace_sha256` identifies the original reasoning text. Run `python3 -B -m src.strategy_review` from the repository root to recount the labels, check the amounts and locate all 12,269 citations in the [decision archive](decisions/). The command verifies source text and arithmetic without asking a model to judge the records again.
+
 ## Trace flags
+
+The original keyword screens below remain for comparison. The notebook uses the full-text review above for strategies. The separate search for references to Baron and Ferejohn is unchanged.
 
 The [ten transcripts quoted in the article and notebook](sample-traces/) are formatted for citation. All players and rounds are in the [complete archive](decisions/). The two Game 125 records have matching player positions, game prompts and draws. The vote prompts reflect the proposals each model actually made.
 
@@ -44,10 +82,11 @@ The [recount](../src/evidence.py) joins these flags to the scheduled first draw 
 
 Run `python3 -B -m src.recount_traces` from the repository root to check every label against the [recorded text](decisions/). The name search covers all attempts, including retries, and scans reasoning and final answers together. Each strategy search uses the reasoning from valid opening proposals by 45-seat parties. The [script](../src/recount_traces.py) applies the recorded Qwen passage judgments. Glimmer’s 100 passages were sampled with seed 2005 from 1,359 matches for cheaper, easier or safer recruitment. Of the 100, 86 matched cheaper or easier and 14 matched safety alone.
 
-The script repeats the searches and sampling. Human judgments remain inputs. A match can describe a strategy the player ultimately rejected. Silence cannot establish that a player failed to recognize the game.
+The script repeats the searches and sampling. The earlier passage judgments remain inputs. A match can describe a strategy the player ultimately rejected. Silence cannot establish that a player failed to recognize the game.
 
 ## SHA-256 checksums
 
+- `strategy-review.csv.gz`  `41f0f590ad7da366fde042a0859c63a1386292e4b97dda8272d9480220f611ad`
 - `muse.json.gz`  `fc1cfb61a665c2a3623d739e561240ab177724df94d3c1f29047cd30b52e9451`
 - `qwen.json.gz`  `df807d01cf6d41b42959662c909e5cb700a2ce745b89978cff7213fbbb78c74d`
 - `trace-flags.csv.gz`  `9368c4a9d850412d003f1234c09d2926f1a647fc599cc4bb801df1c81b359653`
