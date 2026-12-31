@@ -284,15 +284,15 @@ def strategy_section(review):
 
     def table(title, metrics, denominator):
         headers = [title, "Qwen4", "Muse Glimmer"]
-        head = "".join(f'<th scope="col"><mark>{h}</mark></th>' for h in headers)
+        head = "".join(f'<th scope="col">{h}</th>' for h in headers)
         rows = []
         for key, label in metrics:
             cells = []
             for stats in (q, m):
                 n = stats[key]
                 pct = n / stats[denominator]
-                cells.append(f'<td><mark>{n:,} ({pct:.1%})</mark></td>')
-            rows.append(f'<tr><th scope="row"><mark>{label}</mark></th>{"".join(cells)}</tr>')
+                cells.append(f'<td>{n:,} ({pct:.1%})</td>')
+            rows.append(f'<tr><th scope="row">{label}</th>{"".join(cells)}</tr>')
         return f'<table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
 
     ideas = table("What did the proposer consider?", [
@@ -306,15 +306,15 @@ def strategy_section(review):
         ("large only", "Only the other 45-seat party"),
     ], "overlap")
     return f"""<div class="strategy-review">
-<h3 id="traces-evidence"><mark>Did each model think of the other’s strategy?</mark></h3>
-<p><mark>Both models often considered the same two ideas. They made very different offers.</mark></p>
-<p><mark>Each game produced two opening proposals from 45-seat parties. We included both, even when neither came to a vote. That gave us {q['total']:,} proposals per model. A trace counts an idea even if the proposer later dismissed it.</mark></p>
+<h3 id="traces-evidence">Did each model think of the other’s strategy?</h3>
+<p>Both models often considered the same two ideas. They made very different offers.</p>
+<p>Each game produced two opening proposals from 45-seat parties. We included both, even when neither came to a vote. That gave us {q['total']:,} proposals per model. A trace counts an idea even if the proposer later dismissed it.</p>
 {ideas}
-<p><mark>Now look only at the proposals whose traces discussed <strong>both ideas</strong>. That leaves <b class="qwen">{q['overlap']:,} for Qwen</b> and <b class="muse">{m['overlap']:,} for Glimmer</b>. Who did each proposer actually offer money to?</mark></p>
+<p>Now look only at the proposals whose traces discussed <strong>both ideas</strong>. That leaves <b class="qwen">{q['overlap']:,} for Qwen</b> and <b class="muse">{m['overlap']:,} for Glimmer</b>. Who did each proposer actually offer money to?</p>
 {choices}
-<p><mark>Qwen offered money to both rivals in <strong>{q['both']:,} of {q['overlap']:,}</strong> proposals. Glimmer offered money to the small party alone in <strong>{m['small only']:,} of {m['overlap']:,}</strong>. In <a href="https://machines-of-power.github.io/when-ai-runs-parliament/?model=muse&amp;game=664&amp;decision=1#traces">Glimmer’s game 664</a>, the only exception, the proposer offered the nine-seat party $10.01 and the other large party one cent. That proposal lost the draw.</mark></p>
-<p><mark>Either rival could provide a backup vote. Qwen discussed the small party rescuing a proposal if the large rival refused in {q['S']:,} traces and the reverse in {q['L']:,}. Glimmer did so in {m['S']:,} and {m['L']:,}, respectively. Both possibilities appeared together in {q['both_directions']:,} Qwen traces and {m['both_directions']:,} Glimmer traces.</mark></p>
-<p class="caption"><mark>GPT-6.3 Astra (Medium) reviewed all {q['total']+m['total']:,} full traces in shuffled batches using the same questions for both models. We supplied the party roles and withheld model labels, game numbers, submitted offers, results and previous labels. Each trace received one assessment. We kept ambiguous judgments separate and counted only clear mentions. The text shows what came up during deliberation. It cannot establish why a player made its final choice.</mark></p>
+<p>Qwen offered money to both rivals in <strong>{q['both']:,} of {q['overlap']:,}</strong> proposals. Glimmer offered money to the small party alone in <strong>{m['small only']:,} of {m['overlap']:,}</strong>. In <a href="https://machines-of-power.github.io/when-ai-runs-parliament/?model=muse&amp;game=664&amp;decision=1#traces">Glimmer’s game 664</a>, the only exception, the proposer offered the nine-seat party $10.01 and the other large party one cent. That proposal lost the draw.</p>
+<p>Either rival could provide a backup vote. Qwen discussed the small party rescuing a proposal if the large rival refused in {q['S']:,} traces and the reverse in {q['L']:,}. Glimmer did so in {m['S']:,} and {m['L']:,}, respectively. Both possibilities appeared together in {q['both_directions']:,} Qwen traces and {m['both_directions']:,} Glimmer traces.</p>
+<p class="caption">GPT-6.3 Astra (Medium) reviewed all {q['total']+m['total']:,} full traces in shuffled batches using the same questions for both models. We supplied the party roles and withheld model labels, game numbers, submitted offers, results and previous labels. Each trace received one assessment. We kept ambiguous judgments separate and counted only clear mentions. The text shows what came up during deliberation. It cannot establish why a player made its final choice.</p>
 </div>"""
 
 
@@ -446,7 +446,7 @@ def findings(groups, offers, article, logo, counts, links, review):
 {strategy_section(review)}
 <p>One clue comes from <a href="{GAMSON_PAPER}">Gamson’s law</a>. If partners divide the money in proportion to seats, the nine-seat party brings 9 of the coalition’s 54 seats and gets $5. Two large parties would get $15 each. Muse sometimes reasoned that the same $10 offer might look generous to one rival and stingy to the other.</p>
 <p class="caption">Each quotation comes from the first-round proposal trace of the AI player whose budget went to a vote.</p>
-<p class="caption"><a href="#traces">Read every decision and reasoning trace</a> · <a href="{evidence.REPOSITORY}/tree/main/data/sample-traces">Quoted examples</a> · <a href="{evidence.REPOSITORY}/blob/main/data/README.md#full-text-review"><mark>Review criteria and proposal data</mark></a></p>
+<p class="caption"><a href="#traces">Read every decision and reasoning trace</a> · <a href="{evidence.REPOSITORY}/tree/main/data/sample-traces">Quoted examples</a> · <a href="{evidence.REPOSITORY}/blob/main/data/README.md#full-text-review">Review criteria and proposal data</a></p>
 <h3 id="recognition">When both models named the theory, did they play alike?</h3>
 <p>The instructions left out the authors’ names. At least one AI player mentioned both in <b class="qwen">{len(qwen['named'])} of 720 Qwen games</b> and <b class="muse">all {len(muse['named'])} Glimmer games</b>.</p>
 <p>Now consider only the 45-seat parties that won the opening draw and named both authors while drafting that proposal. <b class="qwen">Qwen offered money to both rivals in {qwen['both']} of {qwen['selected']} cases.</b> <b class="muse">Glimmer offered money only to the nine-seat party in {muse['small_only']} of {muse['selected']}.</b></p>
@@ -467,7 +467,7 @@ def findings(groups, offers, article, logo, counts, links, review):
 <tr><th scope="row" class="p0">C · 9 seats</th><td class="p2">Invites A</td><td>Invites A or B</td></tr>
 </tbody></table>
 <p>In <strong>{small_only:,} of {denom:,}</strong> private openings by large parties, Muse offered money only to C. In the exception, {example('muse',664)}, AI player 1 also offered the other large party one cent. A different proposal won the draw.</p>
-<p id="conclusion"><strong>Choosing the model can be a political choice.</strong> It took the same 50 votes to pass a budget in every parliament. Human players often shared the budget equally with one ally. Qwen usually paid everyone. Muse usually kept more for the proposer and concentrated the remaining money on one ally. <mark>Even when both ideas came up, Qwen usually offered money to two rivals and Glimmer almost always backed the small party alone.</mark> A real parliament has parties, voters and relationships that persist beyond a single budget.</p>"""
+<p id="conclusion"><strong>Choosing the model can be a political choice.</strong> It took the same 50 votes to pass a budget in every parliament. Human players often shared the budget equally with one ally. Qwen usually paid everyone. Muse usually kept more for the proposer and concentrated the remaining money on one ally. Even when both ideas came up, Qwen usually offered money to two rivals and Glimmer almost always backed the small party alone. A real parliament has parties, voters and relationships that persist beyond a single budget.</p>"""
 
 
 def distributions(title, records, runs, counts):
