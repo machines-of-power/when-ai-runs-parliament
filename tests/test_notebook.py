@@ -91,20 +91,26 @@ class Notebook(unittest.TestCase):
         for group in ('human', 'muse'):
             self.assertIn(f'href="#records" data-cohort="{group}"', joint)
 
-    def test_trace_explorer_is_local_and_matched_to_the_grid(self):
-        self.assertIn('href="#traces" hidden>Trace explorer</a>', self.html)
+    def test_public_trace_explorer_matches_the_grid(self):
+        self.assertIn('href="#traces">Trace explorer</a>', self.html)
         self.assertLess(self.html.index('id="records"'), self.html.index('id="traces"'))
-        iframe = re.search(r'<iframe id="trace-view"[^>]+>', self.html).group()
-        self.assertIn('sandbox="allow-scripts"', iframe)
-        self.assertNotIn('src=', iframe)
-        self.assertIn("location.protocol==='file:'", self.html)
+        self.assertIn('<section id="traces">', self.html)
+        self.assertIn("9,079 responses · 1,440 games", self.html)
+        self.assertNotIn("Private · Offline", self.html)
+        self.assertIn("connect-src 'self'", self.html)
         for key in ('muse', 'qwen'):
-            self.assertEqual(self.groups[key]['path'],f'experiment-data/{key}/experiment-data/games/trace-explorer.html#notebook')
+            self.assertEqual(self.groups[key]['path'],f'data/decisions/{key}/')
+            self.assertEqual(self.groups[key]['attempts'],replications.load(key)['counts']['attempts'])
+            for r in self.groups[key]['rows']:
+                path = ROOT / self.groups[key]['path'] / f"{r['number']:03}.jsonl.gz"
+                self.assertTrue(path.is_file(), path)
         self.assertIn('Inspect traces', self.html)
+        for field in ('answer', 'prompt', 'thinking', 'rendered', 'raw', 'permalink'):
+            self.assertIn(f'id="trace-{field}"', self.html)
+
+    def test_standalone_viewer_game_signature(self):
         rows = self.groups['qwen']['rows']
         token = book.game_signature(rows)
-        self.assertIn(f'data-games="{token}"', iframe)
-        self.assertIn('data-attempts="4513"', iframe)
         self.assertEqual(token, book.game_signature(reversed(rows)))
         self.assertNotEqual(token, book.game_signature([dict(rows[0], rounds=[]), *rows[1:]]))
 

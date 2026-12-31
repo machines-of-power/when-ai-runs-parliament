@@ -8,6 +8,8 @@ The reader groups rows by date, election and group, then orders players by subje
 
 ## AI players
 
+[Browse every response](https://machines-of-power.github.io/when-ai-runs-parliament/#traces) or [download the original decisions by model and game](decisions/). The decision archive includes each player’s prompt, answer and recorded reasoning, including unsuccessful attempts. The two smaller exports below contain numerical game summaries.
+
 [Qwen4 35B-A3B](qwen.json.gz) and [Muse Glimmer 1.5 30B](muse.json.gz) each use the same 720 game IDs, prompts, seat positions, seeded lotteries and decision seeds. The [Qwen release](https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8) used high reasoning effort. The [Muse release](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa) used xhigh. Each used its own chat template and tokenizer. Both used BF16, temperature 1, top-p 0.95 and top-k 20. There was no separate thinking or answer limit within the available context.
 
 - `records` contains one entry per `game_id`. The nine-seat party occupies each of the three positions 240 times.
@@ -26,7 +28,7 @@ The distribution comparison uses Wasserstein distance in dollars. It pairs sorte
 
 ## Trace flags
 
-The [sample traces](sample-traces/) folder contains ten complete proposal transcripts, five from each model. The compressed files contain game records and trace classifications. The full decision journals remain private. The two Game 125 records have matching player positions, game prompts and draws. The vote prompts reflect the proposals each model actually made.
+The [ten transcripts quoted in the article and notebook](sample-traces/) are formatted for citation. All players and rounds are in the [complete archive](decisions/). The two Game 125 records have matching player positions, game prompts and draws. The vote prompts reflect the proposals each model actually made.
 
 [trace-flags.csv.gz](trace-flags.csv.gz) has 2,880 rows, one for each 45-seat party’s opening proposal in each game. It includes proposals that lost the draw. Join to the corresponding model’s export on `game` (the numerical game number) and `player` (one-based). Flags are 1 for a match and 0 otherwise.
 
@@ -36,11 +38,13 @@ The [sample traces](sample-traces/) folder contains ten complete proposal transc
 | `named_opening` | At least one player named both authors before the first draw. Count distinct games. |
 | `named_proposer` | This player named both authors while drafting this proposal. |
 | `strategy_match` | Qwen discussed the nine-seat player as insurance, or Glimmer discussed it as cheaper or easier to recruit. The searches measure different ideas. |
-| `review_sample` | Proposal selected for the manual check of 100 Glimmer matches. |
+| `review_sample` | Proposal selected for the manual check of 100 Glimmer passages from the broader search. |
 
 The [recount](../src/evidence.py) joins these flags to the scheduled first draw and reads the proposed amounts, regardless of the vote. Among selected 45-seat proposers who named both authors, Qwen offered both rivals money in 20 of 22 cases. Glimmer offered only the nine-seat party money in 434 of 434 cases.
 
-These labels support recounting the results. Repeating the text searches would require the full private journals. A match can describe a strategy the player ultimately rejected. Silence cannot establish that a player failed to recognize the game.
+Run `python3 -B -m src.recount_traces` from the repository root to check every label against the [recorded text](decisions/). The name search covers all attempts, including retries, and scans reasoning and final answers together. Each strategy search uses the reasoning from valid opening proposals by 45-seat parties. The [script](../src/recount_traces.py) applies the recorded Qwen passage judgments. Glimmer’s 100 passages were sampled with seed 2005 from 1,359 matches for cheaper, easier or safer recruitment. Of the 100, 86 matched cheaper or easier and 14 matched safety alone.
+
+The script repeats the searches and sampling. Human judgments remain inputs. A match can describe a strategy the player ultimately rejected. Silence cannot establish that a player failed to recognize the game.
 
 ## SHA-256 checksums
 

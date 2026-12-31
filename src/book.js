@@ -206,61 +206,6 @@ for(const a of document.querySelectorAll('[data-cohort]')){
 }
 draw(0)
 charts(chartRun.value)
-// Private viewers stay local and exchange only public identifiers and sizing.
-let traceKey,traceReady=false,pendingGame=null
-function loadTraces(key,number=null) {
-  const frame=el('trace-view')
-  const run=DATA.groups.find(x=>x.group===key)
-  if (!frame || !run?.path || location.protocol!=='file:') return
-  pendingGame=number
-  selectModel('trace-run',key)
-  if (traceKey===key && traceReady) {
-    if (number!==null) frame.contentWindow.postMessage({type:'show-traces',number},'*')
-    pendingGame=null
-    return
-  }
-  if (key===traceKey) return
-  traceKey=key
-  traceReady=false
-  frame.hidden=true
-  el('trace-state').textContent='Opening the private records for '+run.label+'…'
-  frame.dataset.games=run.signature
-  frame.dataset.attempts=run.attempts
-  frame.src=run.path
-}
-function openTraces(number) {
-  loadTraces(group.group,number)
-  el('traces').scrollIntoView({block:'start'})
-}
-function connectTraces(frame) {
-  const section=el('traces')
-  onModel('trace-run',key=>loadTraces(key))
-  window.addEventListener('message',event=>{
-    if (event.source!==frame.contentWindow || !event.data) return
-    const msg=event.data
-    if (msg.type==='traces-ready') {
-      if (msg.games!==frame.dataset.games || msg.attempts!==Number(frame.dataset.attempts)) return
-      traceReady=true
-      section.hidden=el('trace-link').hidden=frame.hidden=false
-      el('trace-state').textContent=''
-      document.body.classList.add('has-traces')
-      if (pendingGame!==null) loadTraces(traceKey,pendingGame)
-      if (location.hash==='#traces') section.scrollIntoView({block:'start'})
-    }
-    if (!traceReady) return
-    if (msg.type==='traces-height' && Number.isInteger(msg.height)) {
-      frame.style.height=Math.min(2400,Math.max(300,msg.height))+'px'
-    }
-    if (msg.type==='show-record' && Number.isInteger(msg.number) && msg.number>=1 && msg.number<=720) {
-      if (group.group!==traceKey) switchRun(traceKey,false)
-      show(msg.number-1)
-      el('note').scrollIntoView({block:'start'})
-      el('inspect-game')?.focus({preventScroll:true})
-    }
-  })
-  loadTraces('qwen')
-}
-if (location.protocol==='file:' && el('trace-view')) connectTraces(el('trace-view'))
 // Both plots use the same recorded frequencies as their exports. Moving between
 // observed cents with the keyboard also reaches payouts closer than one pixel.
 function inspectPayout(plot) {

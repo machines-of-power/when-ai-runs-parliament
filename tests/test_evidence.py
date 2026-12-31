@@ -1,4 +1,7 @@
 """Reader-facing trace links and counts must agree with the numerical records."""
+import gzip
+import hashlib
+import json
 import re
 import unittest
 from pathlib import Path
@@ -34,6 +37,13 @@ class PublishedEvidence(unittest.TestCase):
             first = g['rounds'][0]
             p = first['drawn']
             lines = path.read_text().splitlines()
+            archive = ROOT / 'data/decisions' / model / f"{int(game):03}.jsonl.gz"
+            with gzip.open(archive) as stream:
+                matches = [r for r in map(json.loads, stream) if r['round'] == 1
+                           and r['kind'] == 'proposal' and r['player'] == p and not r['error']]
+            self.assertEqual(len(matches), 1)
+            digest = hashlib.sha256(matches[0]['reasoning'].encode()).hexdigest()
+            self.assertEqual(lines[5], 'SHA-256 of original reasoning: ' + digest)
             self.assertIn(f'Game {game}  /  Round 1  /  Player {p+1}', lines[0])
             self.assertTrue(lines[2].endswith(' / '.join(map(str, g['weights']))))
             self.assertTrue(lines[3].endswith(' / '.join('$' + x for x in first['offers'][p])))

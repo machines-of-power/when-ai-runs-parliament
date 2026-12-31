@@ -65,7 +65,7 @@ def summarize(records, *, ai=False):
 
 
 def extract(directory):
-    """Replay private journals and allow only the listed numerical decisions into public data."""
+    """Replay the journals and extract numerical game summaries for the notebook."""
     from .experiment import validate
     from .replications import RUNS, archive_checker, journal_key, load
     from .serve import valid_limits

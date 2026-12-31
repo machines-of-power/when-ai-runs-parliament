@@ -181,7 +181,32 @@ footer details{border:none;margin:0}footer pre{font-size:12px}
 .has-traces #record #inspect-game{display:inline-block}
 #traces h2{justify-content:space-between;flex-wrap:wrap;gap:6px 15px}
 #traces h2 span{font:14px var(--sans);letter-spacing:normal}
-#trace-view{display:block;width:100%;height:815px;border:0;background:white}
+#trace-jump{display:flex;align-items:center;gap:6px}
+#trace-jump input{width:65px;padding:5px;font:16px var(--sans);border:1px solid var(--rule)}
+#trace-jump button:disabled{opacity:.42;cursor:default}
+#trace-summary{background:var(--soft);padding:10px 12px;margin:12px 0;font:600 16px/1.4 var(--sans)}
+.trace-links{display:flex;flex-wrap:wrap;column-gap:20px;row-gap:6px}
+#trace-local{margin:12px 0}#trace-file{display:block;max-width:100%;margin-top:8px}
+#trace-view{display:grid;grid-template-columns:215px minmax(0,1fr);gap:24px;align-items:start}
+#trace-options{max-height:70vh;overflow:auto;border-top:1px solid var(--ink);font:14px/1.4 var(--sans)}
+#trace-options strong{display:block;padding:9px;background:var(--soft)}
+#trace-options button{display:block;text-align:left;width:100%;padding:8px 10px;border:0;border-bottom:1px solid var(--rule);line-height:1.5}
+#trace-options button[aria-pressed=true]{background:var(--ink);color:white}
+#trace-options button:focus-visible{outline-offset:-3px}
+#trace-options span{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+#trace-reader h3{font:600 16px/1.5 var(--sans);margin:0 0 8px}
+#trace-reader #trace-answer{font:600 18px/1.5 var(--sans);padding:11px 14px;background:var(--soft)}
+#trace-reader #trace-error{color:#913f22}
+#trace-reader pre{max-height:62vh;overflow:auto;padding-right:12px}
+#trace-reader #trace-thinking{font:17px/1.58 var(--serif)}
+#trace-reader details{margin:0;border-top:0}
+@media(max-width:740px){
+ #trace-view{grid-template-columns:minmax(0,1fr);gap:18px}
+ #trace-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:320px}
+ #trace-options strong{grid-column:1/-1}
+ #trace-options button{font-size:13px}
+ #trace-options span{font-size:12px}
+}
 #inspect-game{color:var(--ink-mark);border-color:var(--ink-mark)}
 @media(max-width:660px){.has-traces #record .steps:has(#inspect-game) #play{display:inline-block;margin-right:8px}}
 @media print{#traces,#trace-link{display:none}}

@@ -4,7 +4,7 @@ These ten opening proposals were selected to illustrate examples in the article 
 
 Each file contains the full recorded reasoning of the player whose opening budget went to a vote. The header gives the seat order, the actual proposal and the first ballot. A model can consider several different budgets in one trace. Only the submitted budget counted.
 
-The links highlight the passages quoted in the article or notebook. The line breaks fit a narrow screen. The wording is unchanged. The digest in each header identifies the original text before wrapping. The surrounding decision log and the other players’ private records are excluded.
+The links highlight the passages quoted in the article or notebook. The line breaks fit a narrow screen. The wording is unchanged. The digest in each header identifies the original text before wrapping. Use the [trace explorer](https://machines-of-power.github.io/when-ai-runs-parliament/#traces) or [complete decision archive](../decisions/) to read every player’s reasoning and response across all games.
 
 | Parliament | Game | Proposer | Budget in player order | Article quote | Notebook quote |
 |---|---:|---:|---|---|---|

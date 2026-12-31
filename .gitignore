@@ -1,15 +1,27 @@
 # Private writing files
+/post/
 [Pp]ost.md
 [Oo]utline.md
 [Cc]ards.md
 
-# Private game journals, traces and cloud run logs.
+# Working directories include infrastructure logs. Release checked game records below.
 /experiment-data/
 trace-explorer.html
 *.jsonl
 
-# Reviewed data and cited transcripts only.
+# Reviewed research files and complete decision archives.
 /data/*
+!/data/decisions/
+/data/decisions/*
+!/data/decisions/SHA256SUMS
+!/data/decisions/README.md
+!/data/decisions/qwen/
+!/data/decisions/muse/
+/data/decisions/*/*
+!/data/decisions/*/manifest.json
+!/data/decisions/*/games.jsonl.gz
+!/data/decisions/*/events.jsonl.gz
+!/data/decisions/*/[0-9][0-9][0-9].jsonl.gz
 !/data/study.zip
 !/data/qwen.json.gz
 !/data/muse.json.gz

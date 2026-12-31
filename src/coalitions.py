@@ -19,7 +19,7 @@ def proposals(games, cohort):
         small = weights.index(9)
         rounds = game.get("rounds")
         if not rounds:
-            # The public export retains the opening offers but omits invalid ballots.
+            # The numerical export retains the opening offers but omits invalid ballots.
             # Replay the scheduled draw only, never impute a vote or final payout.
             if not game["missing"] or cohort != "qwen":
                 raise ValueError("Missing round history")

@@ -1,4 +1,4 @@
-"""Make a private, standalone viewer for the scored run. Never used by build.py."""
+"""Make a searchable, standalone viewer for the scored run. Never used by build.py."""
 
 import fcntl
 import json
@@ -22,11 +22,11 @@ def records(path):
 def collect(folder, manifest, verified=None):
     """Join by the stable game ID. Do not treat an unsuccessful attempt as a vote."""
     if verified:
-        # The public export has no trace text. Replay the actual journals before
-        # associating private decisions with its payouts.
+        # The numerical export has no trace text. Replay the actual journals before
+        # associating recorded decisions with its payouts.
         from .analyze import extract
         if extract(folder) != verified:
-            raise ValueError("Private games differ from the numerical export")
+            raise ValueError("Journal records differ from the numerical export")
         counts = verified["counts"]
     else:
         counts = validate(folder, manifest, require_pending=False)

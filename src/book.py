@@ -263,7 +263,7 @@ def method(article):
 
 
 def game_signature(games):
-    """Match the private viewer to a notebook using only the public game records."""
+    """Identify the numerical records used by the standalone viewer."""
     keys = ('number', 'weights', 'rounds', 'shares')
     rows = [[g.get(k, [] if k=='rounds' else None) for k in keys] for g in sorted(games, key=lambda g: g['number'])]
     return sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
@@ -409,8 +409,8 @@ def findings(groups, offers, article, logo, counts, links):
 <p>We searched both large parties’ private opening proposals in all 720 games per model, including those the draw skipped. Each search covered {denom:,} traces.</p>
 <p><b class="qwen">Qwen4 · {insurance:,} of {denom:,} ({insurance/denom:.1%})</b> discussed the nine-seat party as a backup vote. <b class="muse">Muse Glimmer · {flagged:,} of {denom:,} ({flagged/denom:.1%})</b> discussed it as cheaper or easier to recruit.</p>
 <p>One clue comes from <a href="{GAMSON_PAPER}">Gamson’s law</a>. If partners divide the money in proportion to seats, the nine-seat party brings 9 of the coalition’s 54 seats and gets $5. Two large parties would get $15 each. Muse sometimes reasoned that the same $10 offer might look generous to one rival and stingy to the other.</p>
-<p class="caption">Each quotation comes from the first-round proposal trace of the AI player whose budget went to a vote. The two searches look for different ideas, so the percentages measure different things. We checked passages from {muse['reviewed']} randomly sampled Muse matches. A trace can mention a possibility the proposer eventually rejected.</p>
-<p class="caption"><a href="{evidence.REPOSITORY}/tree/main/data/sample-traces">Sample traces</a> · <a href="{evidence.REPOSITORY}/blob/main/data/README.md#trace-flags">How we counted mentions</a></p>
+<p class="caption">Each quotation comes from the first-round proposal trace of the AI player whose budget went to a vote. The two searches look for different ideas, so the percentages measure different things. We checked {muse['reviewed']} randomly sampled Muse passages from a broader search that also included safety. A trace can mention a possibility the proposer eventually rejected.</p>
+<p class="caption"><a href="#traces">Read every decision and reasoning trace</a> · <a href="{evidence.REPOSITORY}/tree/main/data/sample-traces">Quoted examples</a> · <a href="{evidence.REPOSITORY}/blob/main/data/README.md#trace-flags">How we counted mentions</a></p>
 <h3 id="recognition">When both models named the theory, did they play alike?</h3>
 <p>The instructions left out the authors’ names. At least one AI player mentioned both in <b class="qwen">{len(qwen['named'])} of 720 Qwen games</b> and <b class="muse">all {len(muse['named'])} Glimmer games</b>.</p>
 <p>Now consider only the 45-seat parties that won the opening draw and named both authors while drafting that proposal. <b class="qwen">Qwen offered money to both rivals in {qwen['both']} of {qwen['selected']} cases.</b> <b class="muse">Glimmer offered money only to the nine-seat party in {muse['small_only']} of {muse['selected']}.</b></p>
@@ -492,8 +492,7 @@ def render(root):
         label=replications.RUNS[key][1]
         example,story=article[key+'_example'],article[key+'_story']
         groups.append(dict(group=key,label=label,rows=games,example=example,story=story,
-            signature=game_signature(games),attempts=pack['counts']['attempts'],
-            path='experiment-data/'+replications.RUNS[key][3]+'/trace-explorer.html#notebook'))
+            signature=game_signature(games), attempts=pack['counts']['attempts'], path=f'data/decisions/{key}/'))
     groups.append(
         {
             'group': 'human',
@@ -538,19 +537,38 @@ def render(root):
         if key == 'method':
             toc += '<a href="#predictions">Theory</a>'
             toc += '<a href="#the-complete-process-in-pseudocode">Pseudocode</a>'
-    if runs:
-        base=groups[0]
-        toc += '<a id="trace-link" href="#traces" hidden>Trace explorer</a>'
-        body += f"""<section id="traces" hidden>
-<h2>Trace explorer <span>Private · Offline</span></h2>
-{model_buttons('trace-run', 'AI player traces', runs)}
+    attempts = sum(run['counts']['attempts'] for run in runs.values())
+    games_count = sum(run['counts']['scheduled'] for run in runs.values())
+    toc += '<a id="trace-link" href="#traces">Trace explorer</a>'
+    body += f"""<section id="traces">
+<h2>Trace explorer <span>{attempts:,} responses · {games_count:,} games</span></h2>
+<p>Read every proposal and ballot, including retries and proposals that never went to a vote. Each player saw its own instructions and the information disclosed by the rules. Players could not read one another’s reasoning. Here you can read all three.</p>
+<div class="controls">{model_buttons('trace-run', 'AI player traces', runs)}
+<form id="trace-jump"><button type="button" id="trace-prev" aria-label="Previous game">←</button>
+<label for="trace-number">Game</label> <input type="number" min="1" max="{len(groups[0]['rows'])}" id="trace-number" required inputmode="numeric" value="125">
+<button type="submit">Go</button><button type="button" id="trace-next" aria-label="Next game">→</button></form>
+<button id="trace-replay" type="button">Replay this game</button></div>
+<p id="trace-summary"></p>
+<div class="caption trace-links"><a id="trace-permalink">Link to this decision</a>
+<a id="trace-download" download>Download this game · JSONL.gz</a>
+<a href="{evidence.REPOSITORY}/tree/main/data/decisions">Complete dataset</a></div>
+<div id="trace-local" class="caption" hidden>Choose the matching game file to read it offline. You can also use the decision link above to open the online reader.
+<input type="file" id="trace-file" aria-label="Open a local game" accept=".gz,.jsonl"></div>
 <p class="caption" id="trace-state" role="status"></p>
-<iframe id="trace-view" title="Search AI player traces and inspect payouts"
- sandbox="allow-scripts" referrerpolicy="no-referrer"
- data-games="{base['signature']}" data-attempts="{base['attempts']}"></iframe>
+<div id="trace-view" hidden>
+<div id="trace-options" role="group" aria-label="Decisions in this game"></div>
+<div id="trace-reader">
+<h3 id="trace-heading"></h3>
+<pre id="trace-answer"></pre><p class="caption" id="trace-error" hidden></p>
+<details><summary>What the player saw</summary><pre id="trace-prompt"></pre></details>
+<details open><summary>Recorded reasoning</summary><pre id="trace-thinking"></pre></details>
+<details><summary>Exact model input</summary><pre id="trace-rendered"></pre></details>
+<details><summary>Raw model response</summary><pre id="trace-raw"></pre></details>
+</div></div>
 </section>"""
     # The standalone HTML also works when downloaded without the code directory.
     body = body.replace('href="src/', f'href="{evidence.REPOSITORY}/blob/main/src/')
+    body = body.replace('href="data/README.md"', f'href="{evidence.REPOSITORY}/blob/main/data/README.md"')
     body = body.replace('href="README.md"', f'href="{evidence.REPOSITORY}"')
     css = (src/'book.css').read_text()
     for key in ('sans','serif','serif-semibold'):
@@ -559,7 +577,7 @@ def render(root):
     payload = json.dumps(
         {'groups':groups, 'offers':offers, 'seats':palette.SEAT_MARKS}, separators=(',', ':'), ensure_ascii=False, allow_nan=False
     ).replace('<', r'\u003c')
-    js = 'const DATA='+payload+';\n'+(src/'book.js').read_text()+'\n'+(src/'findings.js').read_text()
+    js = 'const DATA='+payload+';\n'+(src/'book.js').read_text()+'\n'+(src/'findings.js').read_text()+'\n'+(src/'decisions.js').read_text()
     html = (src/'page.html').read_text()
     for key, val in {
         'title': title,

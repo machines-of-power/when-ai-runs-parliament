@@ -1,4 +1,4 @@
-"""Inspect private decision records locally. By default list recorded game IDs only."""
+"""Inspect the decision journals locally. By default list recorded game IDs only."""
 
 import argparse
 import fcntl
@@ -36,7 +36,7 @@ def main(argv=None):
     parser.add_argument("directory", type=Path)
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--html", action="store_true",
-                        help="Build a private, offline trace explorer beside the verified journals")
+                        help="Build a searchable offline trace explorer beside the verified journals")
     choice.add_argument("--game", help="Print the recorded attempts for one game ID")
     choice.add_argument("--mentions", action="store_true",
                         help="List games with possible study references for manual review")
