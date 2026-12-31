@@ -28,6 +28,10 @@ class Notebook(unittest.TestCase):
         for group, split in [('qwen', 2), ('muse', 0)]:
             key = f'data-rival="{group}" data-split="{split}" data-inverse="1"'
             self.assertEqual(self.html.count(key), 2)  # desktop and phone
+            for block in self.html.split(key)[1:]:
+                cell = block.split('</g>', 1)[0]
+                self.assertNotIn(f'fill="{palette.UMBER}"', cell)
+                self.assertIn(f'fill="{palette.WHITE}"', cell)
         seats = json.dumps(palette.SEAT_MARKS, separators=(',', ':'))
         self.assertIn(f'"seats":{seats}', self.html)
 

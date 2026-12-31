@@ -604,7 +604,7 @@ def rival_svg(matrices, logo, phone=False):
     def pair(x, y, amounts, size, gap, small, large):
         text(x-gap, y, amounts[0], size, small, "end")
         text(x, y, "/", size-2, large, "middle")
-        text(x+gap, y, amounts[1], size, parliaments[3])
+        text(x+gap, y, amounts[1], size, large)
 
     rect(pad, 83, w-2*pad, 2, ink)
     if phone:
