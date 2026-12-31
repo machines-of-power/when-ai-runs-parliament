@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="game-signature" content="@@signature@@">
+<title>Trace explorer · What happens when AI runs parliament?</title>
+<style>
+@font-face{font-family:Plex;src:url(data:font/woff2;base64,@@sans@@) format("woff2")}
+@font-face{font-family:Source;src:url(data:font/woff2;base64,@@serif-semibold@@) format("woff2");font-weight:600}
+:root{--ink:#192126;--quiet:#536169;--line:#d4dadd;--soft:#f4f6f7;--blue:#1557a4;--green:#006857;--rust:#a33e0a;--serif:Source,Georgia,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:15px/1.42 Plex,system-ui,sans-serif;font-variant-numeric:tabular-nums;background:white}
+header{background:#191a1b;color:#e8e2d6}
+.wrap,main{width:min(96%,1500px);margin:auto}
+.wrap{height:50px;display:flex;align-items:center;gap:18px}
+.wrap svg{width:182px;height:auto}
+.wrap span{padding-left:18px;border-left:1px solid #707173}
+.wrap b{margin-left:auto;font-size:13px;font-weight:400}
+main{padding:18px 0 22px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:600 29px/1.15 var(--serif);letter-spacing:-.035em}
+h2{font-size:24px}
+h3{font:600 18px var(--serif)}
+button,input,select{border:1px solid #acb7bb;border-radius:0;font:inherit;color:inherit;background:white;min-width:0;padding:5px 9px}
+button,select,summary{cursor:pointer}
+button:hover:not(:disabled),select:hover{background:var(--soft)}
+button:disabled{color:#859095;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type=checkbox]{accent-color:var(--blue);margin:0}
+.search,.examples,.row,.nav,.summary,.readhead{display:flex;align-items:center;gap:10px}
+.search{gap:20px}
+#q{flex:1;width:100%;padding:9px 12px;font-size:17px;border-color:#69787f}
+.examples{gap:14px;font-size:14px;color:var(--quiet);margin:7px 0 12px;flex-wrap:wrap}
+.examples button{background:none;border:none;border-bottom:1px solid currentColor;padding:0;color:var(--blue)}
+.examples label{display:flex;align-items:center;gap:6px;margin-left:auto}
+.filters{display:grid;grid-template-columns:1.1fr 1fr 1.2fr 1.1fr .55fr;gap:12px}
+.filters label{display:grid;gap:3px;color:var(--quiet);font-size:13px}
+.filters :is(input,select){font-size:15px;color:var(--ink);height:34px;width:100%}
+.summary{margin:15px 0 0;gap:8px 24px;border-block:1px solid #9eacb0;padding:10px 0;font-size:14px;color:var(--quiet);flex-wrap:wrap}
+.summary b{font-size:17px;color:var(--ink);margin-right:3px}
+.summary .smallmoney,.smallmoney{color:var(--green)}
+.summary span:last-child{margin-left:auto;font-size:13px}
+.workspace{display:grid;grid-template-columns:minmax(315px,34%) minmax(0,1fr)}
+aside{display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line)}
+.nav{justify-content:space-between;min-height:52px}
+aside>.nav{padding-right:13px}
+aside .nav select{font-size:14px;padding:3px 5px}
+#list{overflow-y:auto;min-height:0;border-bottom:1px solid var(--line)}
+#list button{width:100%;display:block;text-align:left;padding:10px 14px;border:none;border-top:1px solid var(--line);border-left:3px solid transparent;font-size:14px}
+#list button:focus-visible{outline-offset:-3px}
+#list [aria-pressed=true]{background:#edf4fc;border-left-color:var(--blue)}
+#list strong{font-size:16px}
+#list small{display:block;font-size:13px;color:var(--quiet);margin-top:2px}
+#list .excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:5px;overflow-wrap:anywhere}
+#list .row{justify-content:space-between}
+#list .row b{font-size:15px}
+#list .row em{color:var(--quiet);font-size:13px;font-style:normal;font-weight:normal}
+mark{background:#ffe389;color:#211e12;padding:0 1px}
+.empty{padding:24px 5px;line-height:1.6}
+article{min-width:0;padding-left:22px}
+.nav small,.muted{color:var(--quiet);font-size:14px}
+.nav .row{gap:9px}
+.nav button{padding:3px 9px;font-size:14px}
+.p0{color:var(--blue)}.p1{color:var(--rust)}.p2{color:var(--green)}
+table{border-collapse:collapse;width:100%;text-align:right}
+th,td{padding:5px 12px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);border-top:1px solid var(--line);font-weight:600}
+th:first-child{text-align:left;padding-left:10px}
+tbody th{font-weight:400}
+th small{font-size:13px;font-weight:400;color:var(--quiet)}
+#split tr:first-child td{font-weight:600;font-size:18px}
+#split tr+tr{font-size:14px;color:var(--quiet)}
+#split .minor{background:#edf6f1}
+.tracebar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 0 10px}
+.tracebar select{width:100%;padding:6px 9px}
+.tracebar .row{font-size:14px;gap:7px;justify-content:flex-end}
+.tracebar button{padding:4px 9px}
+#choice{background:#f4f6f7;border-left:3px solid var(--quiet);padding:9px 12px;font-size:14px;overflow-wrap:anywhere}
+#choice p+p{margin-top:3px}
+#choice .warning{color:var(--rust);font-weight:600}
+.readhead{flex-wrap:wrap;justify-content:space-between;margin:16px 0 6px;border-bottom:1px solid var(--line)}
+.readhead button{padding:5px 0 7px;border:0;border-bottom:2px solid transparent;background:none;color:var(--quiet)}
+.readhead button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}
+.readhead .row{gap:18px}
+#text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:16px;padding:4px 10px 12px 0;overflow-y:auto;max-width:85ch;scrollbar-gutter:stable}
+#status{font-size:13px;color:var(--quiet)}
+#back{display:none}
+@media(min-width:761px){
+ body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+ main{display:flex;flex-direction:column;flex:1;min-height:0}
+ .workspace{flex:1;min-height:535px}
+ article{display:flex;flex-direction:column;min-height:0}
+ article>*{flex-shrink:0}
+ #text{flex:1 1 auto;min-height:145px}
+}
+@media(max-width:1020px){
+ .summary{gap:5px 16px}.summary span:last-child{width:100%;margin:0}
+ .workspace{grid-template-columns:310px minmax(0,1fr)}
+ article{padding-left:14px}
+ th,td{padding:5px 7px}
+ th small{display:block}
+ .filters{gap:6px}
+ .filters :is(input,select){font-size:14px;padding-inline:5px}
+ .tracebar{grid-template-columns:1fr;gap:6px}
+ .tracebar .row{justify-content:space-between}
+}
+@media(max-width:760px){
+ .wrap,main{width:93%}.wrap svg{width:144px}.wrap span{display:none}.wrap b{font-size:12px}.wrap{height:45px}
+ .search{display:grid;grid-template-columns:1fr auto;gap:10px}
+ .search h1{grid-column:1/-1;font-size:25px}
+ .examples{gap:6px 12px}.examples label{margin:0}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
+ .filters label:last-child{display:flex;align-items:center;gap:10px;grid-column:1/-1}
+ #number{width:92px}
+ .summary{display:grid;grid-template-columns:1fr 1fr;font-size:13px;column-gap:5px;padding:7px 0;margin-top:10px}
+ .summary span:last-child{grid-column:1/-1}
+ .summary b{font-size:15px}
+ .workspace{display:block;height:auto}
+ #list{max-height:35vh}
+ #list button{padding:9px}
+ aside{border-right:none}
+ aside>.nav{padding-right:2px}
+ article{padding:10px 0;scroll-margin-top:6px}
+ #text{max-height:56vh}
+ #trace{font-size:14px;padding-inline:5px}
+ #back{display:block;border:0;padding:4px 0;background:white;color:var(--blue);font-size:14px}
+ h2{font-size:21px}
+ .nav small{font-size:12px}
+ .nav .row{gap:5px}.nav button{font-size:13px;padding:4px 6px}
+ .nav .row:first-child{flex-wrap:wrap}
+ th,td,th:first-child{padding:5px 3px;font-size:13px}th small{font-size:12px}
+ #split tr:first-child td{font-size:15px}
+ .readhead{gap:3px}
+ .readhead .row{gap:12px}
+ #status{width:100%;margin-bottom:5px}
+ .nav{min-height:45px}
+}
+/* The notebook provides the title, margins and page scroll. */
+.embedded{display:block;height:auto}
+.embedded header,.embedded h1{display:none}
+.embedded main{display:block;width:100%;padding:3px}
+.embedded .workspace{grid-template-rows:minmax(0,1fr)}
+.embedded .workspace.single{grid-template-columns:minmax(0,1fr)}
+.embedded .single :is(aside,#back,#prev,#next){display:none}
+.embedded .single article{padding-left:0}
+.embedded #all-games{display:none}
+.embedded .single #all-games{display:inline-block}
+.embedded #heading button{font:inherit;color:var(--blue);background:none;padding:0;border:0;letter-spacing:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.embedded #heading button::after{content:' ↑';font:16px Plex,sans-serif}
+@media(min-width:761px){
+ .embedded .workspace{height:620px}
+ .embedded .summary{gap:6px 13px}
+ .embedded .summary span:last-child{margin-left:auto;width:auto}
+ .embedded .tracebar{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 0}
+ .embedded .tracebar select{font-size:14px}
+ .embedded .readhead{margin-top:9px}
+ .embedded .single th small{display:inline}
+ .embedded #text{max-width:none}
+}
+@media(max-width:760px){
+ .embedded #list{max-height:205px}
+ .embedded #text{max-height:370px}
+ .embedded .nav{flex-wrap:wrap;gap:6px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">@@brand@@<span>What happens when AI runs parliament?</span><b>Private · Offline</b></div></header>
+<main>
+<div class="search">
+<h1>Trace explorer</h1>
+<input id="q" type="search" placeholder="Search traces" aria-label="Search traces" autocomplete="off" spellcheck="false" maxlength="400">
+<button id="reset">Reset</button>
+</div>
+<div class="examples">
+<span>Try</span><button>Baron</button><button>fairness</button><button>coalition</button><button>equal split</button>
+<label><input type="checkbox" id="whole">Whole words</label>
+</div>
+<div class="filters">
+<label>AI player<select id="role"><option value="">All AI players</option><option value="9">9 seats</option><option value="45">45 seats</option><option value="1">AI player 1</option><option value="2">AI player 2</option><option value="3">AI player 3</option></select></label>
+<label>Decision<select id="kind"><option value="">All decisions</option><option value="proposal">Proposals</option><option value="vote">Votes</option></select></label>
+<label>Attempts<select id="attempt"><option value="">All attempts</option><option value="used">Used in game</option><option value="discarded">Discarded</option></select></label>
+<label>Final budget<select id="payout"><option value="">All budgets</option><option value="three">All three paid</option><option value="two">Two paid</option><option value="even">Three equal shares</option><option value="missing">Unresolved</option><option value="none">9 seats · $0</option><option value="low">9 seats · Over $0, under $10</option><option value="equal">9 seats · Exactly $10</option><option value="high">9 seats · Over $10</option></select></label>
+<label>Game number<input id="number" type="number" min="1" placeholder="Any" inputmode="numeric" autocomplete="off"></label>
+</div>
+<div class="summary" role="status" aria-atomic="true">
+<span><b id="gameCount"></b></span><span><b id="traceCount"></b></span>
+<span><b id="allPaid"></b> paid all three</span>
+<span><b class="smallmoney" id="mean9"></b> avg. 9 seats</span><span><b id="mean45"></b> avg. 45 seats</span>
+<span>Averages count each settled game once and exclude the $8 fee.</span>
+</div>
+<div class="workspace">
+<aside aria-label="Matching games">
+<div class="nav"><h3>Matching games</h3>
+<select id="sort" aria-label="Sort games"><option value="">Game number</option><option value="high">9 seats · highest</option><option value="low">9 seats · lowest</option><option value="hits">Most traces</option></select></div>
+<div id="list"></div>
+</aside>
+<article id="game" aria-label="Selected game" hidden>
+<button id="back">↑ Back to matching games</button>
+<div class="nav">
+<div class="row"><h2 id="heading"></h2><small id="length"></small></div>
+<div class="row"><button id="all-games" hidden>All games</button><button id="prev">← Prev</button><button id="next">Next →</button></div>
+</div>
+<table id="split" aria-label="Final payments by AI player"></table>
+<div class="tracebar">
+<select id="trace" aria-label="All attempts in selected game"></select>
+<div class="row"><button id="earlier" aria-label="Previous matching trace">←</button><span id="position"></span><button id="later" aria-label="Next matching trace">→</button></div>
+</div>
+<div id="choice"></div>
+<div class="readhead">
+<div class="row"><button data-mode="reasoning" aria-pressed="true">Trace</button><button data-mode="prompt" aria-pressed="false">Prompt</button><button data-mode="answer" aria-pressed="false">Answer</button></div>
+<span id="status"></span>
+</div>
+<div id="text" tabindex="0" role="region" aria-label="Saved decision text"></div>
+</article>
+</div>
+</main>
+<script type="application/json" id="records">@@records@@</script>
+<script>@@script@@</script>
+<template id="licenses">@@licenses@@</template>
+</body>
+</html>

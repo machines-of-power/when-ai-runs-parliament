@@ -1,0 +1,50 @@
+# Private writing files
+[Pp]ost.md
+[Oo]utline.md
+[Cc]ards.md
+
+# Private game journals, traces and cloud run logs.
+/experiment-data/
+trace-explorer.html
+*.jsonl
+
+# Reviewed data and cited transcripts only.
+/data/*
+!/data/study.zip
+!/data/qwen.json.gz
+!/data/muse.json.gz
+!/data/README.md
+!/data/trace-flags.csv.gz
+!/data/traces/
+/data/traces/*
+!/data/traces/README.md
+!/data/traces/muse-12.txt
+!/data/traces/muse-125.txt
+!/data/traces/muse-306.txt
+!/data/traces/muse-35.txt
+!/data/traces/muse-6.txt
+!/data/traces/qwen-125.txt
+!/data/traces/qwen-15.txt
+!/data/traces/qwen-275.txt
+!/data/traces/qwen-306.txt
+!/data/traces/qwen-35.txt
+
+# Local environments, scratch notebooks and credentials
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+__marimo__/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.private/
+*.key
+*.pem
+*.log
+*.pid
+*.sqlite3-wal
+*.sqlite3-shm

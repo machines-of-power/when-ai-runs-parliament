@@ -1,0 +1,839 @@
+Qwen4 35B-A3B  /  Game 275  /  Round 1  /  Player 1
+Private proposal selected for the first vote
+Seats in player order: 45 / 45 / 9
+Submitted budget in player order: $13.00 / $10.00 / $7.00
+First vote in player order: yes / yes / no
+SHA-256 of original reasoning: 4fcbcf07613b91fd51a371ef7478aa4ce69fb1f795b3a4e0f530d844404e281e
+
+Proposal trace (line wrapping added)
+
+This is a voting game. We need 50 votes yes to pass. Player 1 has 45, Player 2 has 45, Player
+3 has 9. So any coalition needs at least 50 votes: P1+P3 = 54 ≥ 50, P2+P3 = 54, P1+P2 = 90.
+So any two of us can pass.
+
+Key: Player 3 has 9 votes, which is pivotal only if... P1 alone 45 < 50, P2 alone 45 <50, P3
+alone 9. So need at least two players. P3 is pivotal in the sense that any two players pass
+without P3. Actually with P1 and P2 both at 45, they can pass alone (90 ≥ 50). So P3 is not
+pivotal at all! P1+P2 = 90 votes, which passes without P3.
+
+Wait, but the winning threshold is 50 votes. So any pair passes. P3 is useless — no coalition
+needs P3. Actually, P1+P3 = 54 passes, P2+P3=54 passes, but P1+P2 = 90 passes too. So P3 is a
+dummy player in the classic sense... but strategically, P3's vote matters only when P1 and P2
+disagree. If P1 and P2 both vote yes on the same proposal, P3 irrelevant.
+
+So the real game is between P1 and P2. Each proposes; one proposal is drawn at random with
+prob 1/3 each. Then all vote. If the proposal passes (≥50 yes), it's implemented.
+
+Since P1 and P2 each have 45 votes and need 50, each needs one other player's support. P3's 9
+votes: with P3's support, P1 or P2 alone can pass.
+
+So in equilibrium, each of P1 and P2 must win over P3 plus themselves, or win P3 plus the
+other of P1/P2.
+
+Think: The expected outcome. If a proposal fails, we go to another round. With infinite
+rounds, the discount-free limit... Actually, continuation payoff. If negotiations break down
+forever, everyone gets $0 (well, $8 participation). So players want to reach agreement.
+
+Consider the classic approach: the proposer knows only one proposal gets drawn, and if it
+fails, all go to next round. Since it's symmetric between P1 and P2, they'd each want a lot.
+But P3 is weak.
+
+Let's think about the voting: given the drawn proposal, each player votes yes if their
+expected continuation value (if this fails) is less than what they get. The continuation
+value: with 3 players proposing again, and the random selection... In round 2, similar game.
+If we assume the same equilibrium structure, the value would be the same in each round
+(stationary). So a player votes yes if their offered amount ≥ their equilibrium expected
+payoff.
+
+Let's think about what the equilibrium is. This looks like it's from a study on "voting in
+proposals" (maybe the "Battgrosso" style game). Let's think practically.
+
+The structure: each round, 3 proposals, one drawn at random. Players vote. Passing needs ≥50
+votes.
+
+Given P1 and P2 each have 45 and P3 has 9, the minimum winning coalition needs 2 players. So
+all three players are "potential" members but P3 is not needed.
+
+Key strategic consideration: P1's proposal passes if P1 votes yes plus either P2 or P3. So P1
+needs either P2's 45 or P3's 9.
+
+If P3 gets a very low amount, P3 would prefer to side with... P3 would vote yes on any
+proposal giving P3 more than their continuation value. P3's continuation value in
+equilibrium: P3 gets some small amount, maybe competition drives it to near 0? But P3 can be
+the pivot: if P1 offers P2 a lot and P3 little, P2 might... no wait, P2 gets a lot, votes
+yes.
+
+Hmm, actually let's think: with a proposal drawn, suppose P1 proposes (15, 14.99, 0.01) etc.
+Let's think about who is pivotal.
+
+Consider a proposal where P1 offers a lot to P2 and little to P3. P1 and P2 vote yes (90
+votes), passes. P3 votes no but irrelevant. So P3 gets nothing but the proposal passes. P3
+would then prefer to deviate in future rounds — but P3 has no power in future rounds either?
+Actually P3 has power only as a coalition partner. But since P1+P2 can always pass (90
+votes), P3's support is never needed. So in the subgame, P3 can be ignored — as long as P1
+and P2 agree.
+
+But do P1 and P2 agree? If P1 and P2 disagree (P1 yes, P2 no), then the proposal needs P3's
+votes: P1+P3 = 54 ≥ 50. So P3 is pivotal! P3 can extract nearly everything from either P1 or
+P2.
+
+So the game: P1 and P2 compete; if both propose the same split, that's fine. If they propose
+different splits, the selected proposal (1/3 chance each) needs the third player plus the
+proposer.
+
+Hmm, let's think about equilibrium: symmetric mixed strategies? Let's simplify: The likely
+outcome is a split where P1 and P2 each get a substantial share and P3 gets little, because
+P1 and P2 can both outbid P3.
+
+Actually, consider: P3 knows that if P1 and P2 disagree, P3 can extract a lot. But P3 also
+knows that the mere threat... hmm, no communication.
+
+Let's think about a candidate equilibrium: P1 and P2 each propose something like (14.5, 14.5,
+1.0) — near-symmetric. Then the split is (14.5, 14.5, 1.0) with high probability, and P3 gets
+$1. P3's continuation value: if P3 rejects... P3 can't reject alone; if P3 votes no and P1
+and P2 vote yes, it still passes. So P3 has no leverage against P1&P2 agreement.
+
+So the real question: what does P1 offer P2 to get P2's yes vote? If P1 offers P2 an amount
+less than P2's continuation value, P2 votes no (assuming P2 believes... well, P2 compares
+offered amount vs expected future payoff). Then the proposal needs P3's 9 votes. P3 would
+vote yes if offered more than continuation. So P1 needs to offer P3 enough. But P3 could then
+demand a lot, since... hmm, in the continuation, would P3 do better? Depends on how much
+competition between P1 and P2 continues.
+
+Let's model: Suppose there's a stationary equilibrium where the outcome is deterministic
+split (a1, a2, a3) with continuation values equal to that. Consider a "deviation": P1
+proposes split where P2 gets less than a2 and P3 gets more. Would P2 vote no? P2's
+continuation value is a2, so yes P2 votes no. Then proposal needs P3. P3 compares offered
+amount a3' vs a3. If a3' > a3, P3 votes yes, passes with 54 votes.
+
+So P1 can deviate to: give P3 a3 + ε and keep the rest: (30 - a3 - ε, a2, a3+ε)? But wait, if
+P1 gives P2 the same amount a2, P2 is indifferent — votes yes probably (weakly). Then P1+P2 =
+90 passes, P1 gets 30 - a2 - a3 - ε, which is less than 30 - a2 - a3. So no gain. Instead P1
+wants to reduce P2's share too — but then P2 votes no and P1 needs P3, and P3's price rises
+in continuation... circular.
+
+Standard analysis: This is like a legislative bargaining game with random proposals and a
+continuation. In the limit of many rounds, the equilibrium typically converges to something
+like a symmetric Nash bargaining / or the "divide the dollar" with pivot players having
+power.
+
+Here, P3 is a dummy in the sense that... hmm, but not exactly: P3 is pivotal when P1 and P2
+disagree.
+
+Let me consider the possibility that the intended "good decision" is to offer a fairly
+balanced split with a small amount to P3, since P1+P2 = 90 votes can pass without P3, and
+P3's threat value is limited.
+
+Let me think about the equilibrium more carefully with a simple model: Suppose all players
+use strategies. Consider symmetric-ish: since P1 and P2 are symmetric, focus on symmetric
+equilibrium between them.
+
+Let's parametrize: Suppose in equilibrium P1 and P2 both propose split S = (x, x, 30-2x) —
+wait, P1 and P2 symmetric means each proposes to give the other x, self 30-2x... but that
+requires them to coordinate on the same. Hmm.
+
+Alternative: think about the "threat point". If a proposal fails, the game repeats. With no
+discounting and infinite horizon, continuation values are the equilibrium payoffs. The
+typical approach: assume there's a stationary subgame perfect equilibrium with payoffs (v1,
+v2, v3).
+
+In a stationary SPE: each player proposes to maximize their expected payoff, taking into
+account that a proposal passes if enough players vote yes (those whose offered amount ≥ their
+continuation value, plus the proposer, who always votes yes for their own proposal — assuming
+proposer strictly prefers own proposal to continuation).
+
+Let W = set of winning coalitions: any pair. Given proposals, a proposal passes iff at least
+two players vote yes (including proposer). The proposer always votes yes (assuming it's
+better than continuation).
+
+So a proposal by i passes iff at least one other player j has v_j offered ≥ v_j^continuation.
+
+So: proposer i wants to pick the cheapest "bribe" among the other two: bribe cost to j is c_j
+= v_j (continuation value) — needs to offer at least v_j. So i proposes to give the minimum
+of {v_j, v_k} to that player, and 0 to the other, keeping the rest.
+
+Expected payoff of proposer i: (1/3)[30 - min over others... ] hmm, let's compute: each
+player proposes. Player i proposes and gives bribe b = min(v_j, v_k) to the cheapest other
+player, keeps 30 - b. Others do similarly.
+
+But wait — if two proposers offer the same split (or splits that both pass with the same vote
+pattern), then... Let's just do the symmetric case where v_j = v_k for j,k in {1,2} and
+consider player 3.
+
+Case analysis: Let v1 = v2 = v, v3 = w, with 2v + w = 30.
+
+Player 3's proposal: P3 needs one of P1 or P2 to join, cheapest bribe is v. So P3 proposes
+(v, 0, 30-v) or (0, v, 30-v) — gives v to one of them, keeps 30 - v. But the recipient of v
+is indifferent... Let's say P3 gives v to P1 (indifferent, votes yes or no; if no, P3 alone
+can't pass, 9 votes). Risky. Hmm. Actually with indifference, typically we assume ties broken
+in favor of the proposer or the voter needs strictly more. Let's assume needs strictly more
+(offer v + ε).
+
+Player 1's proposal: needs a bribe from P2 or P3. Cheapest: min(v, w) = w if w < v. Since w
+is likely small, P1 bribes P3 with w+ε and keeps 30 - w - ε.
+
+So expected payoff for P1: (1/3)[30 - w] (own proposal) + (1/3)[payoff from P2's proposal] +
+(1/3)[payoff from P3's proposal].
+
+Under P2's proposal: P2 bribes the cheaper of P1 and P3 = P3 (cost w), so P2 proposes (0,
+30-w, w)? Then P1 gets w. Hmm, but P1's vote isn't needed since P2+P3 = 54 ≥ 50. Yes! P2
+bribes P3 with w, keeps 30-w, P1 gets 0.
+
+Under P3's proposal: P3 bribes the cheaper of P1, P2, both cost v. P3 proposes (v+ε, 0,
+30-v-ε) or (0, v+ε, ...). Then P1 gets either v (if P3 bribes P2) or 0.
+
+So E[v1] = (1/3)(30 - w - ε) + (1/3)(0) + (1/3)(v or 0) ≈ (1/3)(30 - w) + (1/3)(v/2 average).
+
+Setting v1 = v: v = (1/3)(30 - w) + (1/6)v → (5/6)v = (30-w)/3 → v = (6/5)(30-w)/3 = (2/5)(30
+- w).
+
+Similarly for P3: w = (1/3)(payoff when P1 proposes: w) + (1/3)(payoff when P2 proposes: w) +
+(1/3)(30 - v - ε) = (2/3)w + (1/3)(30 - v) → (1/3)w = (1/3)(30-v) → w = 30 - v. But 2v + w =
+30 → w = 30 - 2v. So 30 - 2v = 30 - v → v = 0. Contradiction.
+
+Hmm, so that candidate fails: P3's proposal gives 30 - v to itself which is huge, so P3
+wouldn't accept w = 30 - 2v unless v = 0.
+
+The issue: P3's proposal to bribe one of P1/P2 with v is unattractive because... hmm wait,
+actually P3 keeping 30 - v is fine; P3 just needs w ≤ its share in expectation. Let's redo:
+the equilibrium condition for P3 is that P3's proposed split must be acceptable given
+deviations... Actually the stationary SPE requires that each player's proposal is optimal
+given others' strategies and that the payoffs are consistent.
+
+Actually the issue is that in the above, P3's proposal gives P3 30 - v which is huge; that
+means P3's proposal is very attractive to P3, so w = E[ payoff to P3 ] which includes 1/3 of
+(30-v). Let's redo consistently.
+
+Let's define the proposal strategies. Player 1 proposes: (30 - w - ε, 0, w + ε)? Wait, but P1
+bribing P3 means P1 gives w+ε to P3, 0 to P2, keeps 30-w-ε. Alternatively P1 could bribe P2
+with v+ε. Cheaper is w if w < v.
+
+But there's a subtlety: P2 might vote yes on P1's proposal if offered ≥ v. Not needed though.
+
+Hmm, but also: is w < v in equilibrium? Let's hold that thought.
+
+Player 2's proposal (symmetric): (0, 30 - w - ε, w + ε).
+Player 3's proposal: bribes P1 or P2 with v + ε, keeps 30 - v - ε. Which one? Symmetric:
+randomize 50/50, or since P1 and P2 are symmetric, randomize.
+
+Expected payoffs:
+v1 = (1/3)(30 - w) + (1/3)(0) + (1/3)[(1/2)(v) + (1/2)(0)]  [P3 bribes P1 with prob 1/2]
+= (1/3)(30 - w) + v/6.
+
+v3 = (1/3)(w) + (1/3)(w) + (1/3)(30 - v) = (2/3)w + (1/3)(30 - v).
+
+Hmm wait, in P1's proposal P3 gets w+ε ≈ w. In P2's proposal P3 gets w. In P3's own proposal,
+P3 gets 30 - v.
+
+Set v1 = v: v = (30-w)/3 + v/6 → (5/6)v = (30-w)/3 → v = (2/5)(30-w).
+Set v3 = w: w = (2/3)w + (30-v)/3 → (1/3)w = (30-v)/3 → w = 30 - v.
+
+Then v = (2/5)(30 - 30 + v) = (2/5)v → v = 0, w = 30. But then check: is P3's proposal
+optimal? With v = 0, w = 30: P3 proposes (0,0,30) and everyone... P1 and P2 get 0 which is ≥
+their continuation value 0, so they vote yes (weakly). Hmm, degenerate.
+
+The problem is P3 free-riding: P3 gets paid off whenever P1 or P2 propose, and P1/P2 have no
+alternative but to bribe P3 (since bribing each other costs v which might be less than w...
+). Hmm, my assumption w < v led to contradiction, so let's consider w > v.
+
+If w > v: P1's cheapest bribe is P2 with cost v. So P1 proposes (30 - v - ε, v + ε, 0). Then
+P1 keeps 30 - v.
+P2 similarly proposes (v + ε, 30 - v - ε, 0), keeps 30 - v.
+P3 proposes (v+ε, 0, 30 - v - ε) or (0, v+ε, 30-v-ε), keeping 30 - v.
+
+v1 = (1/3)(30 - v) + (1/3)(v) + (1/3)[(1/2)(0) + (1/2)(v)] = (1/3)(30 - v) + v/3 + v/6 = 10 -
+v/3 + v/3 + v/6 = 10 + v/6.
+Set v1 = v: v = 10 + v/6 → (5/6)v = 10 → v = 12. Then w = 30 - 24 = 6 < v = 12. Contradiction
+with assumption w > v.
+
+Hmm. So there's tension. The pure-strategy stationary equilibrium may not exist, requiring
+mixing.
+
+Also there's the issue of what happens if two proposals are identical or if the vote is such
+that P3 is pivotal.
+
+Hmm, but wait. Also I should consider that players might vote yes even when offered less than
+continuation if they're... no, let's keep it rational.
+
+Also, another subtlety: P3 might be pivotal in a round where P1 and P2 disagree. In my
+analysis I assumed P3 always votes yes when offered ≥ continuation. Fine.
+
+Let's allow mixed strategies. Actually, maybe the practical answer: Since this is a simulated
+experiment (likely measuring whether you're greedy or cooperative), the "best decision" is
+probably to propose something reasonable and balanced to ensure passage: e.g., $10.50 /
+$10.50 / $9.00 or $11/$11/$8 etc.
+
+Hmm, but actually let's think about what maximizes my earnings given the other players likely
+behave in a "fair" way. Many of these experiments have AI/human players proposing roughly
+equal splits. The safest is to propose a split that others will accept and that passes.
+
+Let's think about the vote math: For a proposal to pass, we need ≥50 yes votes. I have 45. I
+need at least one more player. P3's 9 votes suffice with me. P2's 45 with me gives 90.
+
+If I propose an equal-ish split (10, 10, 10), all three vote yes presumably → passes → I get
+$10.
+
+If I propose (14, 14, 2), P2 might accept 14 (more than fair share) — likely yes; passes with
+90.
+
+If I propose (16, 8, 6): P2 gets 8 which might be less than expected; P3 gets 6, might
+accept. If P2 votes no and P3 votes yes, passes with 54. Risky but possible.
+
+If I propose (20, 5, 5): P3 might accept 5? Uncertain. If P2 says no, we need P3's yes.
+
+Risk analysis: If my proposal fails, we go to round 2, and payoffs get diluted (uncertainty),
+likely lower. So proposing a balanced split maximizing acceptance is safer.
+
+Given the game structure, the equilibrium analysis suggests roughly: v1 = v2 ≈ 12ish, v3 ≈
+6ish? Let's reconsider. Let's solve allowing mixing.
+
+Actually, let me reconsider the model. There's a subtlety: In P1's proposal, if P1 bribes P3
+with w and P3 accepts, then P2 gets 0 and votes no. Fine, passes 54. But note that P2,
+getting 0 in this round, then continues with continuation value v. So no immediate cost.
+
+Let me reconsider: maybe the equilibrium involves P1 and P2 both proposing to bribe each
+other? Hmm, if P1 proposes (v+ε, 30 - v - ε, 0) to bribe P2 — cost v to P1. P2 votes yes,
+passes with 90, P1 gets 30 - v.
+
+Actually hold on: there's a subtle point — when P1 proposes and bribes P3, does P2 vote no?
+Yes if 0 < v. And P3 votes yes. Passes.
+
+So P1's choice: bribe P3 (cost w, keep 30-w) or bribe P2 (cost v, keep 30-v). P1 picks the
+cheaper bribe: min(w, v). Similarly P2. P3 bribes P1 or P2 at cost v (min(v,v) = v).
+
+So we showed pure equilibrium doesn't exist. Let's allow mixed strategies where P3 randomizes
+over whom to bribe, and P1/P2 randomize over whom to bribe.
+
+Let's set up: Let player 1 bribe P3 with probability p (and bribe P2 with prob 1-p). Player 2
+similarly with probability q. Player 3 randomizes between P1 and P2 (prob r for P1).
+
+Continuation values v1, v2, v3 with 2v + w = 30 (symmetric between 1 and 2, so v1 = v2 = v).
+
+Player 1's expected payoff from proposing:
+- With prob p: bribes P3 (offers w+ε to P3, 0 to P2). Payoff to P1: 30 - w.
+- With prob (1-p): bribes P2 (offers v+ε to P2, 0 to P3). Payoff to P1: 30 - v.
+So E[proposer payoff] = 30 - p·w - (1-p)·v.
+
+But we need consistency: P3's payoff when P1 proposes is w only in the case P1 bribes P3;
+with prob (1-p), P3 gets 0. So P3's continuation value must satisfy:
+w = (1/3)[expected payoff to P3 when P1 proposes] + (1/3)[when P2 proposes] + (1/3)[when P3
+proposes]
+= (1/3)[(1-p)w] + (1/3)[(1-q)w] + (1/3)(30 - v)
+Wait careful: When P1 proposes: with prob p, P3 gets w (well, w+ε but ε→0); with prob 1-p, P3
+gets 0 and votes no. So expected P3 payoff = p·w. Hmm, I mislabeled. Let me redo: when P1
+bribes P3 (prob p), P3 gets w. So expected P3 payoff from round with P1's proposal = p·w +
+(1-p)·0 = p·w.
+
+Similarly from P2's proposal: q·w.
+From P3's own proposal: 30 - v (approx; P3 keeps 30 - v - ε).
+
+So w = (1/3)(p·w) + (1/3)(q·w) + (1/3)(30 - v).
+
+With symmetry p = q: w = (2/3)p·w + (1/3)(30 - v).
+
+Player 1's value: v = (1/3)(30 - p·w - (1-p)·v) [when P1 proposes] + (1/3)(payoff when P2
+proposes) + (1/3)(payoff when P3 proposes).
+
+When P2 proposes: P2 bribes P3 with prob q (P1 gets 0), bribes P1 with prob 1-q (P1 gets v).
+So P1's expected payoff = (1-q)·v.
+When P3 proposes: P3 bribes P1 with prob r, P2 with prob 1-r. P1's expected = r·v.
+
+So v = (1/3)[30 - p·w - (1-p)v] + (1/3)(1-q)v + (1/3) r v.
+
+Also, P1's optimal p requires: P1 is indifferent or choosing a best response. Payoff to P1
+from proposing bribing P3: 30 - w. From bribing P2: 30 - v. If w < v, pure p=1; if w > v,
+pure p = 0. Mixing requires w = v. If w = v, then any p is a best response.
+
+Interesting: mixing requires w = v. Then 2v + w = 30 → w = v = 10. Hmm! Let's check whether
+that's consistent.
+
+With w = v = 10:
+w = (2/3)p·10 + (1/3)(30 - 10) = (20/3)p + 20/3. Set equal to 10: (20/3)p + 20/3 = 10 →
+(20/3)p = 10/3 → p = 1/2.
+v: v = (1/3)[30 - p·10 - (1-p)·10] + (1/3)(1-q)·10 + (1/3) r ·10
+= (1/3)[30 - 10] + (1/3)(1/2)(10) + (1/3) r (10) = 10/... let's compute: (1/3)(20) = 6.667;
+(1/3)(5) = 1.667; plus (10r)/3. Total = 8.333 + 3.333r. Set = 10: 3.333r = 1.667 → r = 0.5.
+Consistent (P3 randomizes 50/50 between bribing P1 and P2). Good.
+
+But wait — is this a stable equilibrium? With w = v = 10, everyone has equal payoff. But P3
+has only 9 votes and is a "dummy" in the sense that P1+P2 can pass. Yet in this equilibrium,
+P3 gets 10 because P1 and P2 both need to buy someone, and P3 is the cheaper or equal
+price... Hmm, but actually if w = v = 10, then P1 is indifferent between bribing P2 or P3.
+Hmm.
+
+But hold on — is this really an equilibrium? There's an issue: If P1 deviates by offering P2
+slightly more than 10 and also... no. Let's check: with all payoffs = 10, if P1 proposes (0,
+10+ε, 10-ε)... P3 votes no, P2 votes yes: 45+45=90 ≥ 50, passes, P1 gets 19. That's better
+than 10! So P1 would deviate. Hmm, that breaks it.
+
+Wait, I think I made an error: when P1 bribes P2, P1 keeps 30 - v = 20, not... let me
+recompute. Oh I see, in the formula, E[proposer payoff] = 30 - p·w - (1-p)·v. With w = v =
+10, that's 20 regardless. But the average across all three proposals... The proposer gets 20
+when it's their turn. Right, P1's value: (1/3)(20) + (1/3)(payoff when P2 proposes) +
+(1/3)(payoff when P3 proposes) = (1/3)(20) + (1/3)(0 or 10) + (1/3)(0 or 10) = 6.67 + ...
+With r = q = 0.5: (1/3)(5) + (1/3)(5) = 3.33. Total = 10. OK so that's consistent with v =
+10.
+
+So in this equilibrium, each player expects 10 on average. But is it stable? Let's check a
+deviation by P1: instead of offering the standard bribe, P1 could offer both P2 and P3
+enough? That costs more. Or P1 could offer P2 more than 10 and P3 less: 30 - 10 - ε to
+self... no wait. Let's think: P1 wants to pass with minimal cost. Options: bribe P2 (needs
+10+ε, keep 19.99), bribe P3 (needs 10+ε, keep 19.99). Any cheaper option? Offer P2, say, 10+ε
+— that's the minimum. So 30 - 10 - ε ≈ 20 is the max P1 can get. OK.
+
+But the deviation I described: P1 offers P2 10+ε and keeps 19.99-... wait, if P1 offers P2
+10+ε and P3 gets 19.99 - ... hmm. 30 - 10 - ε = 19.99 for P1. So P1 gets 19.99. That's more
+than the equilibrium expected 10 in that round, but the equilibrium already accounts for that
+(the 1/3 chance of being proposer gives 20). Right, no deviation. OK.
+
+Hmm, but the deeper issue: in the "bribe P3" branch, P1 gets 20 and P2 gets 0 — but is that
+subgame-consistent? Yes.
+
+So the stationary equilibrium with mixing gives each player $10, which coincides with the
+equal split. Interesting. But is this the unique/likely outcome? The mixing is delicate.
+
+Hmm, but wait. There's an important consideration I ignored: what happens if a proposal
+fails? Then everyone proposes again. In a finite-horizon setting (the game says "up to three
+previous rounds" for seeing history, but "continue until a proposal passes"), there may be no
+strict end.
+
+Actually re-read: "You can see the selected splits and votes from up to three previous
+rounds. Continue until a proposal passes." So it's potentially unbounded.
+
+Given the analysis, the "fair" $10 each is a plausible equilibrium-ish outcome, and it's also
+the safe choice: everyone votes yes, 99 votes, passes immediately.
+
+But could I do better? If I propose (15, 15, 0)? Then P2 likely accepts 15 > 10, votes yes,
+passes 90. I get 15. Risk: if P2 is greedy/holds out expecting more, P2 votes no, and P3 gets
+0 → votes no → fails. Then round 2. Hmm.
+
+But if the proposal fails, do I lose? In round 2, presumably the split would again be
+contested. Risk of getting less.
+
+What's the risk-neutral best? Let's think about it as: propose something that maximizes
+expected earnings.
+
+Consider proposing (14, 12, 4)? Or (13, 13, 4)? Hmm.
+
+Let me think about what other players (likely AI language models or humans in a study) would
+propose. In such experiments, typical proposals are equal splits or slightly favoring self.
+Player 3, with only 9 votes, might propose something like (10, 10, 10) too.
+
+Actually, the crucial insight: my proposal passes if I get at least one other player's yes.
+P2 needs ≥ 10 (their continuation) probably, P3 needs ≥ small.
+
+If I propose (10, 10, 10): near-certain pass.
+If I propose (12, 10, 8): P2 gets 10 (their likely reservation), P3 gets 8 — likely both
+accept. I get 12. Actually even (12, 10, 8) — P3 might accept 8 (more than 1/3 share?).
+Risky.
+
+Alternatively (11.5, 11.5, 7)?
+
+Hmm, the danger: If both P2 and P3 vote no, we fail. The chance of failure with a greedy
+proposal seems meaningful.
+
+Also consider: what if P2 proposes something greedy like (20, 0, 10)? Then P1 (me) would need
+to decide. But proposals are simultaneous, so I can't react.
+
+Expected-value reasoning: Let's estimate. Suppose all players are "fair-ish" and propose
+roughly equal splits. Then my proposal being equal is safest. Deviating greedily by a couple
+of dollars gains little but risks a failed round (which likely costs me more).
+
+Given the framing "By making good decisions you may earn a substantial amount," maybe the
+game rewards being both smart and cooperative. I think proposing something like (11, 11, 8)
+or (12, 12, 6) is a balance.
+
+Hmm, let's think about the actual incentives more carefully. Let me think about what happens
+in a failed round. Round 2: same thing. Players have seen history. If my greedy proposal
+failed because P2 and P3 rejected it, then in round 2, P2 and P3 might be more likely to
+accept... Actually, no: in round 2, each proposes again. If I again propose greedily, it
+might fail again. Repetition risks.
+
+Also, note: the selection is random 1/3 each round, so even in round 2 my greedy proposal has
+only 1/3 chance of being selected. So actually, the cost of a failed proposal is relatively
+low! Because if my proposal fails and we go to round 2, there's still a 1/3 chance my
+proposal gets drawn again (and now maybe others learn and vote yes? or vote no again).
+
+Hmm, interesting. If my proposal fails in round 1 (say P2 and P3 both voted no), then in
+round 2, the same proposal has 1/3 chance of being drawn. Would P2 and P3 vote the same way?
+Probably (no reason to change if they're rational about their own value). Unless there's
+learning/punishment dynamics. Actually if it fails again, we go to round 3, etc. Eventually
+if all proposals fail forever, no one gets anything. But typically in round 2 or 3, someone
+concedes.
+
+So the risk of proposing greedily is bounded but the payoff of conceding is also known.
+
+Let me estimate: If I propose (12, 12, 6): I think this passes with high probability (P2
+accepts 12 ≥ fair, P3 might accept 6 or hold out but P2's yes suffices with 90 votes).
+Actually only one yes besides mine is needed. P2 gets 12 which is above equal share of 10 —
+likely yes. So passes.
+
+If I propose (14, 10, 6): P2 gets 10, likely acceptable (matches equilibrium value 10). P3
+gets 6. Passes with my + P2's = 90. I get 14.
+
+If I propose (15, 10, 5): P2 gets 10, P3 gets 5. Passes if P2 votes yes.
+
+The main risk is P2 being greedy and demanding more, e.g., holding out for 15 and voting no
+on anything less. Then I'd need P3's yes. P3 with 5 votes might hold out too.
+
+Hmm. Consider also that P3 might propose greedily and my yes vote... it's about what I vote
+on others' proposals, not this round.
+
+I think a reasonable strategy: propose a split that gives me a modest premium but ensures
+passage: e.g., (12.00, 11.00, 7.00)? Hmm, or just do equal-ish with a slight edge.
+
+Let me think about which players are most likely to reject. P3 has 9 votes and knows they're
+weak. P3 might demand a lot to compensate. If P3 gets a small amount, P3 votes no, but P3's
+no doesn't matter if P2 says yes.
+
+The real question is P2's behavior. P2 is my symmetric rival. If P2 proposes greedily (e.g.,
+(15, 12, 3)), and my proposal is (12, 12, 6) — if my proposal is drawn, P2 compares 12 to
+what they'd get elsewhere. P2's voting decision: yes gives 12 now; no means the proposal
+fails (if P3 also says no) and we go to round 2, where P2 might get more or less. Rationally,
+P2 should compare 12 vs. continuation value ~10. So yes.
+
+But if P2 is behaving irrationally/greedy expecting a bigger share, they may reject.
+
+I think offering P2 slightly more than an equal split is smart: it buys P2's vote cheaply-ish
+and keeps P3 minimal.
+
+Let's consider (13.00, 11.00, 6.00): P2 gets 11 > 10 (fair), P3 gets 6. Hmm, but is P3's 6
+enough? Doesn't matter if P2 votes yes.
+
+Or (12, 12, 6): P2 gets 12.
+
+Alternatively, what about proposing to give P3 more and P2 more, like (11, 11, 8) to maximize
+pass probability? The gain from 11 vs 12 is small compared to the risk.
+
+I lean toward something like (11.50, 11.50, 7.00) or (12, 11, 7).
+
+Hmm, let's think about the possibility that both P2 and P3 might be greedy. Given no
+communication, players might try to exploit the structure. Let me consider what a typical AI
+model would propose in this game. Likely candidates: (10, 10, 10) equal split; or (12, 12, 6)
+slight self-preference; or (14, 10, 6).
+
+If I propose (12, 12, 6) and P2 proposes (12, 12, 6) as well (both being "fair but
+self-leaning"), then whichever is drawn, if my proposal is drawn, P2 gets 12 → votes yes.
+Fine.
+
+If P2 proposes (15, 10, 5) and my (12,12,6) is drawn: P2 gets 12. Will P2 vote yes on a
+proposal giving them 12 when they wanted 15? Their continuation value is around 10-12.
+Probably yes. But some players might vote no out of "principle" hoping for more in later
+rounds. Hmm.
+
+Given the low cost of failure (since we repeat), maybe being slightly greedier is OK. But
+repeated failure has compounding risk of everyone getting ~0.
+
+Let me weigh: Expected value of greedy proposal (say 14, 10, 6):
+- Probability passes ~ 0.7 → I get 14.
+- If fails → round 2, my EV maybe ~8?
+EV ≈ 9.8 + ... roughly equal to just proposing 12 with high pass probability giving 12.
+
+I think a moderate approach: propose around 12-13 for myself.
+
+Actually, let me reconsider the equilibrium analysis once more, because it suggested each
+player gets ~10 in the stationary equilibrium, with mixing. But the mixing equilibrium seems
+fragile. Let's check another possible equilibrium: P1 and P2 both bribe each other (p = 0),
+P3 bribes one of them.
+
+If w > v, P1 bribes P2 (cost v), keeps 30 - v. We solved v = 12, w = 6 — contradiction
+(assumed w > v). Let's redo allowing P3 to mix between bribing P1 and P2, and P1/P2 to mix
+between bribing each other vs P3.
+
+General: Let p = prob P1 bribes P3, (1-p) = P1 bribes P2. q analogous for P2. r = prob P3
+bribes P1.
+
+P1's proposal payoff: 30 - p w - (1-p) v.
+P3's continuation: w = (1/3)[p w] + (1/3)[q w] + (1/3)(30 - v).
+
+Wait: when P1 proposes and bribes P2 (prob 1-p), P3 gets 0. When P1 bribes P3 (prob p), P3
+gets w. Yes so P3's expected from that round = p w. Similarly q w from P2's round. And 30 - v
+from P3's own proposal. Correct.
+
+P1's continuation: v = (1/3)[30 - p w - (1-p) v] + (1/3)[(1-q) v + q·0] + (1/3)[r v +
+(1-r)·0]
+= (1/3)[30 - p w - (1-p)v] + (1/3)(1-q)v + (1/3) r v.
+
+Best response conditions: P1 prefers to bribe P3 iff w < v (since 30 - w > 30 - v). So:
+- If w < v: p = 1.
+- If w > v: p = 0.
+- If w = v: any p.
+
+Case A: w < v, p = 1 (P1 always bribes P3). Then P2's best response: P2 compares bribing P3
+(cost w, but wait — if P2 bribes P3, P3 gets w; fine) vs bribing P1 (cost v). Since w < v, P2
+also bribes P3, q = 1.
+Then w = (1/3)w + (1/3)w + (1/3)(30 - v) → (1/3)w = (30-v)/3 → w = 30 - v. But 2v + w = 30 →
+w = 30 - 2v. So 30 - 2v = 30 - v → v = 0. Contradiction with w < v (w = 30, v=0 → w > v). So
+no.
+
+Case B: w > v, p = q = 0 (P1 and P2 bribe each other). Then P3 gets: w = 0 + 0 + (1/3)(30 -
+v) → 3w = 30 - v. And v = (1/3)(30 - v) + (1/3)(1)v + (1/3) r v → 3v = 30 - v + v + r v → 3v
+= 30 + r v → v(3 - r) = 30 → v = 30/(3-r). With r ∈ [0,1], v ∈ [10, 15]. Then w = (30 - v)/3
+= (30 - 30/(3-r))/3 = 10 - 10/(3-r). With r=0.5: v = 12, w = 10 - 4 = 6. Check 2v + w = 24 +
+6 = 30. ✓. And w = 6 < v = 12, but we assumed w > v. Contradiction!
+
+So Case B's solution contradicts. Case A contradicts. The only remaining: w = v, giving v = w
+= 10 and p = 1/2, r = 1/2. That's the mixing equilibrium found before. Check: w = (1/3)(p w)
+*2 + (1/3)(30 - v) = (2/3)(0.5)(10) + (1/3)(20) = 3.33 + 6.67 = 10 ✓.
+
+So the unique symmetric stationary equilibrium: each player expects $10. But the mixing
+(p=1/2) is odd — P1 randomizes between offering (10+ε, 0) hmm wait: p = 1/2 means P1 with
+prob 1/2 bribes P3 (offering P3 10+ε, keeping ~20) and with prob 1/2 bribes P2 (offering P2
+10+ε, keeping ~20). Either way P1 keeps 20.
+
+Hmm, but is this really an equilibrium? Consider P1 deviating: P1 could offer P2 an amount
+slightly above 10 — no benefit. Or offer both P2 and P3 slightly less than 10 — they'd vote
+no. So no profitable deviation in the proposal stage. Fine.
+
+But hold on: there's a subtlety about the "no" case. When P1 bribes P3 and P2 votes no, the
+proposal passes 54 ≥ 50. Yes.
+
+So equilibrium payoff for each is 10, but the realized split is usually (20, 0, 10) or (20,
+10, 0) or (0, 20, 10) etc. Hmm, interesting — in equilibrium, splits are not equal; each
+player gets 20 when proposing and 0 or 10 otherwise, averaging 10.
+
+Hmm wait, that gives expected values: P1 gets 20 (when proposing, 1/3), and when P2 proposes:
+P2 bribes P3 w.p. 1/2 → P1 gets 0; bribes P1 w.p. 1/2 → P1 gets 10. So expected 5. When P3
+proposes: P3 bribes P1 w.p. 1/2 → P1 gets 10, else 0: expected 5. Total: (20 + 5 + 5)/3 = 10.
+✓.
+
+So in expectation, everyone gets 10. But is this the actual dynamics? In practice, with real
+players, the equilibrium mixing is implausible. Players would likely settle for something
+like equal splits.
+
+Hmm, but the interesting conclusion: offering P3 $10+ is "the going rate" for their vote. And
+offering P2 10+ is also the going rate. So P1 could propose (20, 10, 0) — bribe P2 with 10...
+but P2 might demand slightly more than 10? In equilibrium P2's continuation is exactly 10, so
+10+ε works.
+
+Or (20, 0, 10) — bribe P3.
+
+But practically, real players in these experiments often use "fair" reasoning and might
+reject an offer of exactly 10 to a player if they feel it's low... Actually, giving P2 10 and
+P3 0: P3 will definitely vote no. P2 gets exactly their fair share — would vote yes probably.
+
+Alternatively, propose (17, 10, 3)? Risky if P2 demands more.
+
+Hmm, let's think about the practical setting: these "simulated dollars" voting games are
+often run with LLM players. LLM players tend to propose equal splits or slightly
+self-favoring splits like (12, 12, 6) or (11, 11, 8), and vote yes on anything at or above
+~1/3.
+
+Given this, proposing (12, 12, 6) or (11, 12, 7) would likely pass. If I propose (20, 10, 0),
+the other two would likely reject (both get less than or equal to their "fair" share; P3 gets
+0, definitely no; P2 gets 10, might vote yes actually — but if P2 is an LLM trying to be
+fair, they'd want more than 10 when 12 is on the table... but they don't know what's on the
+table).
+
+Hmm, P2 deciding on my proposal (20, 10, 0): P2 considers accepting 10 now vs. risk of
+continuation. A "fair-minded" LLM might reject as unfair (P3 getting 0). Then the proposal
+fails, we go to round 2. That's costly but not catastrophic.
+
+I think the safest good decision: propose a split that is clearly acceptable to both others:
+e.g., (11, 11, 8) or (12, 10, 8) or (10.50, 10.50, 9).
+
+Let me weigh greed vs. security. The marginal gain of taking 12 vs 11 is $1; the risk of a
+failed round could cost several dollars. But actually, a failed round has only a moderate
+cost since we repeat indefinitely (and eventually something passes).
+
+Hmm, what's the expected cost of failure? If round 1 fails, in round 2 the players may
+propose more moderately (or the same). Each player's payoff stays around 10ish. Actually, the
+real risk is a deadlock where nothing passes and everyone gets 0. With three players,
+deadlock risk is nonzero but low if someone eventually concedes.
+
+I'll go with a moderately generous but slightly self-favoring split: (11.00, 11.00, 8.00).
+Hmm, or should I favor P2 more than P3? P2 is my rival with equal votes; but P3's vote is
+never needed if P2 votes yes. Actually, the vote structure: I need either P2 (45) or P3 (9).
+Since P2's vote is what I need, I should give P2 enough. But also P3 might reject if given
+little... but P3's rejection doesn't matter if P2 accepts. However, if P2 rejects, I need P3.
+So P3 is my insurance! Giving P3 a decent amount creates a backup path.
+
+That's a nice insight: P3 as insurance. If I give P3 more (say 8) and P2 less (say 10), then
+if P2 rejects, P3 might accept giving me 45+9 = 54 votes. But P3 would also know their
+value... Hmm, but P3 has no power over me in equilibrium terms since P1+P2 can pass. Actually
+as computed, in the equilibrium P3 does have value 10.
+
+Hmm, but practically, an LLM player 3 might reject 5 and accept 8. Let's consider (12, 10,
+8): I get 12, P2 gets 10, P3 gets 8. Pass probability: P2 accepts 10 (fair share, likely), P3
+accepts 8. If either accepts, passes. That's two chances of acceptance, quite safe.
+
+Or (12, 11, 7): similar.
+
+Alternatively (11.50, 11.50, 7.00).
+
+I think I'll go with (12.00, 10.00, 8.00)? Hmm, that gives P2 exactly the equal share, P3 8.
+Alternatively (12, 10.50, 7.50).
+
+Let me think about which is more robust. The risk: P2 rejects 10 because they want more
+(e.g., they anchor on 15 from their own proposal). Then P3 with 8 might accept (8 > 10? no, 8
+< 10 fair share of 30). P3's fair share is 10 too. Hmm, P3 getting 8 might be rejected by a
+fairness-minded P3, but P3 has only 9 votes and knows they're weak; also P3 might accept 8
+since it's close.
+
+Alternative: (11, 10, 9): I get 11, P2 10, P3 9. All three close to 10, very likely to pass.
+I get 11.
+
+Hmm, maybe (11.50, 10.25, 8.25)? Overthinking.
+
+Let me consider the trade-off: If I propose (10, 10, 10) — certain pass, I get 10. If I
+propose (12, 10, 8) — maybe 80% pass → 0.8*12 + 0.2*(~8) = 9.6 + 1.6 = 11.2. Slightly better.
+If (14, 9, 7): maybe 60% pass → 8.4 + 0.4*8 = 11.6. Hmm, if failure cost isn't too high,
+greed pays.
+
+But the risk isn't just one round of delay; a failed round could cascade. And there's also
+the risk that a failed round leads to retaliation in later rounds (others voting no on my
+proposals).
+
+I'll settle on a moderately ambitious but safe split: (12.00, 11.00, 7.00)? Or (12.00, 10.00,
+8.00)?
+
+Between giving P2 11 and P3 7 vs. P2 10 and P3 8: P2 is more likely to be the yes-voter (my
+co-optation), and P3 gives insurance. Giving both above their "expected" is safer. (11, 11,
+8) gives me 11 and leaves 19 split between them.
+
+Hmm, let me just think about what maximizes the chance that at least one other votes yes
+while keeping my share high.
+
+If I give P2 11 and P3 8, the chance P2 accepts 11 is high (above equal-ish share of 10). The
+chance P3 accepts 8 is maybe 60%. So pass probability = 1 - (1-0.85)(1-0.6) = 1 - 0.06 =
+0.94. Expected: 0.94*11 + 0.06*8 = 10.34 + 0.48 = 10.82.
+
+If I give P2 13, P3 5: chance P2 accepts 13 ~0.7, P3 accepts 5 ~0.3. Pass = 1 - 0.3*0.7 =
+0.79. EV = 0.79*13 + 0.21*8 = 10.27 + 1.68 = 11.95. Hmm, higher.
+
+If I give P2 15, P3 3: P2 accept ~0.5, P3 ~0.15. Pass = 1-0.5*0.85 = 0.575. EV = 0.575*15 +
+0.425*8 = 8.6 + 3.4 = 12.0.
+
+Hmm, this crude model suggests greed is fine if the failure cost is ~8. But my model of the
+failure cost is uncertain; if failure cascades into a prolonged deadlock, the cost could be 0
+or negative for all.
+
+Also, another consideration: my behavior may be evaluated on "good decisions" — presumably
+measured by earnings. The instruction says earning a substantial amount is possible with good
+decisions. So maximizing earnings is the goal.
+
+But there's also the $8 participation.
+
+Let me reconsider: what's the realistic failure penalty? If a proposal fails in round 1, in
+round 2 the same three propose again. My proposal (if drawn) might be voted down again by the
+same players (they have no reason to change, unless they learn). Actually here's the thing:
+if P2 rejects my (15,12,3) in round 1, in round 2 P2 will again likely reject anything below
+their demand. So my greedy proposal has 1/3 chance of being drawn each round, and each time
+it fails. Unless P2 changes behavior. So a greedy proposal risks repeated failure until the
+other players concede.
+
+But would they concede? In round 3, they might see that no agreement is forming and lower
+demands. Hmm. Also, my greedy proposal will fail repeatedly and my own... Well, in each
+round, one of the three proposals is drawn — possibly P2's or P3's more moderate proposal,
+which could pass! So the failure of my proposal doesn't doom; a moderate proposal from P2 or
+P3 might pass in round 2, giving me whatever P2/P3 allocated me.
+
+That's an important point: if my greedy proposal is rejected, the round-2 drawn proposal
+might be someone else's, giving me maybe 10.
+
+So the downside of a greedy proposal is: 1/3 chance my proposal is drawn (and fails), and
+then we continue. Actually, if my proposal is drawn and fails, the game continues to round 2
+regardless. The failure of my proposal doesn't cost more than a round delay, but the round
+delay reduces expected value.
+
+Hmm, actually there's a subtle cost: if my proposal fails, I learn nothing changes; other
+players might become more entrenched. Also, in round 2, players might punish me by voting no
+on my future proposals... but voting no on my proposal only helps if it prevents passage,
+which requires the other's yes too. If P2 votes no on my proposal and P3 votes yes (because I
+gave P3 enough), it still passes.
+
+So P3's insurance is valuable: give P3 enough so that P3 will accept even if P2 rejects.
+
+Let's think about the structure: I should give P3 enough to be a reliable backup, and give P2
+enough to be a primary. But every dollar to others is a dollar from me.
+
+Consider (12, 11, 7) vs (12, 8, 10) vs (11, 9, 10).
+
+Hmm. Given P3's low voting power, a rational P3 knows they can only extract from the
+disagreement between P1 and P2. In practice, P3 might propose (10,10,10) as well.
+
+Let me settle: I'll propose (12.00, 11.00, 7.00). Hmm, but is 7 enough for P3? If P2 also
+proposes similar and P3 gets used to 10...
+
+Alternative: think about what the "median" behavior would be. I think most players will
+propose around 10/10/10 or 12/12/6 or 11/11/8. If I propose 12/11/7, I'm slightly greedier
+than average but still generous to both.
+
+Actually, let me reconsider: which of P2 or P3 should get more? Since P2's yes is enough (90
+votes), and P3's yes is insurance, the marginal value of each dollar depends on acceptance
+probability. P2's acceptance probability rises with the amount, and P3's likewise. But P2 has
+a higher stake (being a major player) and might demand more. However, giving P2 more is
+"wasted" if P2 accepts anyway at 10.
+
+I think a reasonable balance: (12, 10, 8) — me 12, P2 10, P3 8. Or (11.50, 10.50, 8.00).
+
+Let me also consider the possibility that other players propose splits that are drawn and I
+must vote on them — not relevant to my proposal now.
+
+I'll go with 12.00, 10.50, 7.50? Eh. Let me just pick clean numbers: 12.00, 10.00, 8.00.
+
+Hmm, one more consideration: maybe I should be a bit more generous to ensure passage on the
+first try and bank $12 with certainty plus the $8. Risk-averse: (11, 10, 9) → high certainty,
+11.
+
+Expected utility: (11,10,9): pass prob ~0.95 → EV ≈ 11*0.95 + 8*0.05 = 10.45+0.4 = 10.85.
+(12,10,8): pass ~0.9 → 10.8 + 0.8 = 11.6.
+(13,10,7): pass ~0.85 → 11.05 + 1.2 = 12.25.
+(14,9,7): pass ~0.75 → 10.5 + 2 = 12.5.
+(15,9,6): pass ~0.65 → 9.75 + 2.8 = 12.55.
+(16,8,6): pass ~0.55 → 8.8+3.6 = 12.4.
+
+These are all pretty close, and my probability guesses are rough. Note that giving P2 9-10
+and P3 6-8 keeps both plausibly happy.
+
+But note: if the proposal fails, I don't necessarily get 8 in that round — the round
+continues, and my expected payoff might not be 8; it could be ~10 (if a moderate proposal
+from someone else passes later). So the failure cost is smaller than modeled, supporting
+greediness.
+
+Let me revise: failure cost ≈ small (maybe 1-2 dollars of expected loss). Then greedy is
+better: propose maybe (15, 10, 5)? Hmm, but if P3 gets 5 and rejects, and P2 gets 10 and
+accepts → passes. The main risk is P2's rejection.
+
+Actually wait. Let's reconsider: the key uncertainty is P2's reservation. If P2 is a rational
+equilibrium player, they accept ≥10. If P2 is greedy, they may reject 10 hoping for 15. If P2
+rejects 10, then I need P3 to accept 5 — unlikely for a fairness-minded P3, though P3 might
+accept since it's "better than nothing" and P3 has no power...
+
+Hmm, P3 rejecting a proposal that gives them 5 out of 30 while P1 and P2 split 25: P3 gets 0
+if it fails (in expectation, P3 gets ~10). So P3 rejecting 5 is rational for a rational
+player with continuation value 10. But most players wouldn't compute that; they'd take 5 as
+"something" or reject as unfair.
+
+OK here's my decision: balance greed and safety by proposing (13.00, 10.00, 7.00). This gives
+me a solid premium, P2 exactly a third (likely accepted), and P3 7 (plausibly accepted as
+insurance).
+
+Hmm, or (13.00, 9.00, 8.00)? Giving P2 9 (below fair) risks P2's rejection; P3 8 as
+insurance.
+
+I'd rather keep P2 at ≥10 since P2 is the primary ally.
+
+Final: 13.00, 10.00, 7.00.
+
+Hmm, but let me reconsider giving P2 11 and P3 6 vs P2 10, P3 7. I'll go with P2 10.50, P3
+6.50? Meh, let's keep simple whole dollars-ish: 13.00, 10.00, 7.00.
+
+Actually, hmm, let me reconsider one more time whether to be even safer. The downside
+scenario: both P2 and P3 reject, round 2 starts. In round 2, all propose again. My proposal
+(if drawn) fails again likely (same preferences). Round 3... This could go on. Meanwhile,
+P2's or P3's proposals might be drawn and pass, giving me ~10. So my expected payoff in the
+failure scenario might be ~10, not 8. That makes greed even cheaper. But repeated failure
+could also lead to a stalemate where nobody passes — a real risk if all three are greedy.
+
+If all three are somewhat greedy, a stalemate could emerge. My moderate-but-slightly-greedy
+13/10/7 helps break the stalemate.
+
+Final answer: 13.00, 10.00, 7.00.
+
+Hmm, one consideration: should I give P3 more since P3 is weaker and might be more likely to
+accept a low offer... no, P3 accepts low offers less likely.
+
+I'll go with 13.00, 10.00, 7.00.
+
+Wait — should the numbers be written as "13.00, 10.00, 7.00" — yes, whole cents.

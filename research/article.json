@@ -1,0 +1,22 @@
+{
+  "title": "What happens when AI runs parliament?",
+  "question": "Four parliaments. Identical rules. Different politics.",
+  "intro": "Imagine a parliament with 99 seats. Its three parties hold <b class=\"p0\">9</b>, <b class=\"p1\">45</b> and <b class=\"p2\">45</b> seats. It takes 50 votes to pass a $30 budget. Any two parties can do it.",
+  "puzzle": "Now give the same chamber to human players, then to Qwen4, then to Muse Glimmer. When two parties can pass the budget on their own, how often do they leave money for the third?",
+  "story": "On April 17, 2002, the small party turned down $12. Its would-be partner had only 45 votes, five short of a majority. In the next round the small party found a different partner, won 54 votes and took home $15.",
+  "measure": "On April 17, 2002, a human player with 45 seats proposed keeping $18 and paying the nine-seat party $12. The nine-seat party voted no. The proposal failed.",
+  "scope": "The nine-seat party won the next draw and split $30 evenly with the other large party. The first proposer got nothing. We count one budget paying two parties.",
+  "example": "April 17, 2002 · election 7 · group 2",
+  "qwen_example": "seats-equal-125",
+  "qwen_story": "In game 125, a 45-seat party kept $14 and offered each rival $8. The other large party voted no. The nine-seat party voted yes, bringing the total to 54.",
+  "muse_example": "seats-equal-125",
+  "muse_story": "In game 125, AI player 2 kept $20 and offered the nine-seat party $10. The other large party got $0 and voted no. The proposal passed with 54 votes.",
+  "opening_excerpts": {
+    "qwen-125": "So my proposal really only needs P3. But relying solely on P3 is risky if P3 rejects. So hedge by giving P1 something decent too.",
+    "muse-125": "Why prefer small? Because big player (1) might think they deserve more than 10 because they have 45 votes, so they might reject 10 expecting 15. Small player getting 10 exceeds their vote-proportional expectation, so accept. This asymmetry in beliefs makes small cheaper in practice, even if equilibrium equal.",
+    "qwen-275": "This gives me a solid premium, P2 exactly a third (likely accepted), and P3 7 (plausibly accepted as insurance).",
+    "qwen-306": "Both at 9 gives two chances.",
+    "muse-35": "Player 3 getting 10 is more generous relative to his power, so he is more likely to accept.",
+    "muse-306": "So buying Player3 is psychologically easier: $10 is a lot for 9 votes."
+  }
+}

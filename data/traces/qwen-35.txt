@@ -1,0 +1,546 @@
+Qwen4 35B-A3B  /  Game 35  /  Round 1  /  Player 2
+Private proposal selected for the first vote
+Seats in player order: 45 / 45 / 9
+Submitted budget in player order: $10.00 / $12.00 / $8.00
+First vote in player order: no / yes / yes
+SHA-256 of original reasoning: 1bb9c31a2df980a4af137bcaee0306c96ed9c8554257db065b4236ab644c1766
+
+Proposal trace (line wrapping added)
+
+We need to decide a proposal. Votes: P1 45, P2 45, P3 9. Need at least 50 yes votes out of
+99.
+
+Coalitions: P1+P2 = 90 ≥ 50. P1+P3 = 54 ≥ 50. P2+P3 = 54 ≥ 50. Any two pass.
+
+So any two players can pass. The proposal drawn is random (1/3 each). If my proposal passes,
+I get my amount. If someone else's proposal is drawn, I vote on it; I'd vote yes only if I
+get enough, otherwise no — but if it's P1's and P3's proposal, I need... Let's think.
+
+Key: I want to maximize my share while getting it passed. Since P1 and P3 can together pass
+(54 votes), they might split $30 between them, giving me 0. Similarly P2 and P3 (that
+includes me) can pass with me getting something.
+
+If P1's proposal is drawn and P1 votes yes and P3 votes yes, it passes with 54 votes. So P1
+could offer P3 a small amount and keep nearly everything. Then I get 0. Similarly if P3's
+proposal is drawn, P3 and P1 could pass it (54 votes).
+
+So the threat: if I propose something giving myself a large share, others could pass a
+counter-proposal in later rounds... but wait, in later rounds a new proposal is drawn; the
+mechanism continues. If we all fail to agree, in round 2 proposals drawn again — same risk.
+
+Actually, let's think about what happens with round breakdown. If no proposal passes, we
+repeat. The payoffs in later rounds are similar. So the equilibrium likely: everyone needs to
+be included. Since any two of three pass, each pair can exclude the third. So each player can
+be excluded by the other two. Competition among P1 and P3 to ally with... hmm, but with me:
+P1 and P3 could ally against me, offering me 0. Or P1 and I could ally giving P3 0.
+
+Since proposals are simultaneous and non-communicating, and selection is random, each player
+wants to propose something that will pass. Consider: I propose (15, 15, 0)? That gives me 15.
+Would it pass? P1 gets 15, P2 gets 15, P3 gets 0. P1 votes yes, I vote yes = 90 votes.
+Passes. P3 votes no. So it passes with 90.
+
+But could I get more? If I propose (14, 15.5, 0.5)? P3 gets 0.5, P1 gets 14. P1 would still
+vote yes (better than 0 presumably). Actually P1's alternative: my proposal is drawn with
+prob 1/3 and passes giving me 14. If not drawn... Let's think about the strategic dynamics
+more carefully but simply.
+
+The realistic consideration: this is a game-theory experiment task, likely scored on money
+earned. Best approach: propose a split that P1 will accept. P1 is the other large player. If
+P1 rejects (votes no), and P3 votes no too, then fewer than 50 yes... wait, my proposal: I
+vote yes (45) + P1 yes (45) = 90. If P1 votes no, then only me = 45 < 50, fails (unless P3
+yes: 45+9=54 ≥ 50, passes!). Interesting — P3 alone with me passes. So if P1 votes no but P3
+votes yes, my proposal passes anyway.
+
+So my proposal passes if either P1 votes yes OR P3 votes yes. P3 voting yes requires P3 to
+get a decent share, since P3's best alternative is allying with P1 for the whole $30.
+
+Hmm, but P3 only controls 9 votes and could get 0 from a P1-P2 alliance. P3 knows that. So
+P3's realistic outcome is being excluded, so P3 would vote yes on anything positive... but
+not necessarily, because in a failed round, maybe P1's proposal passes.
+
+Let me think about a plausible equilibrium: Each player proposes giving themselves a
+majority-ish share. Since any two players control ≥54, and a proposal passes if supported by
+any two players (including proposer, who always votes yes on own proposal presumably)...
+Actually proposer might vote yes on own proposal always.
+
+So the proposal passes iff at least one other player also votes yes.
+
+For a proposal to be acceptable to another player: they must expect at least as much from
+this round as from future rounds. In future rounds, each player faces the risk of being
+excluded. With three players symmetric-ish... P1 and P2 are symmetric (45 each), P3 has 9.
+
+Consider: in a repeat, each of us proposes something. Expected payoff: Each proposal has 1/3
+chance of being drawn. If P1's proposal is drawn, it passes if P2 or P3 votes yes. P1 could
+propose to give P3 a lot and P2 nothing, hoping P3 votes yes.
+
+Rational anticipation: my proposal passes if P1 or P3 votes yes. If I give P1 more, P1 more
+likely votes yes. But if I give P1 more, I get less. Trade-off between P1 and P3: give P3 a
+bit so P3 votes yes as a backup, or give P1 enough.
+
+Actually the safest: give both P1 and P3 enough to vote yes. That means I'd keep maybe
+$10-ish. Alternatively propose a split that's fair: 10, 10, 10 — everyone votes yes,
+definitely passes (138 votes... well 99). That guarantees my proposal passes with certainty,
+but I only get 10 plus 8 participation.
+
+Alternatively 12 to P1, 12 to me, 6 to P3? Hmm.
+
+But consider: does the total across rounds matter? Only the passing proposal's split counts.
+So there's no discounting except rounds keep going. If a round fails, we repeat with the same
+$30. So no discounting — but there's risk.
+
+Let's think about what's likely in an experiment setting: Many subjects propose roughly equal
+splits or slightly favor themselves. But I'm told to maximize earnings. The instructions say
+"You should do what you think is best."
+
+Let's think about the game-theoretic solution. Assume stationary equilibrium with no
+discounting is problematic (continuum of equilibria). A common heuristic: the "minimum win
+coalition" — since any two can pass, but each player knows the others can ally against them.
+
+Let me consider the possibility that P1 and P3 coordinate implicitly (they're the
+smaller-power pair? no). Hmm, without communication, focal points matter. The most likely
+proposal in a real experiment: equal split (10,10,10) or something like (11, 10, 9) etc.
+
+Given 1/3 chance each proposal is drawn and my proposal passes only if P1 or P3 accepts, I
+want to maximize expected payoff.
+
+Let's model: Let my proposal be (a1, a2, a3). P1 accepts if a1 ≥ some threshold; P3 accepts
+if a3 ≥ threshold.
+
+What's P1's threshold? P1's expected payoff if my proposal fails (or is rejected). If
+rejected and P3 also rejects, round fails, repeat. In repeat, P1 proposes something; etc.
+
+Simplify: assume in continuation, each player's expected payoff is E. Symmetric-ish. If we
+assume the process eventually converges to some split where expected payoffs are, say, P1: x,
+P2: x, P3: y with 2x+y = 30.
+
+If everyone's proposal passes with high probability, the "expected" outcome might be around
+equal split with slight variation.
+
+Alternative approach: I need at least one of P1, P3 to say yes. P3's vote: P3 knows that if
+P3 says no to everything, P3 gets excluded (P1 and P2 ally: 90 votes). So P3's threat point
+is 0. Thus P3 will vote yes on anything > 0? But P3 might hope P1 and P2 fight over the $30
+and P3 gets a share. Actually P1 and P2 could ally with P3 (54 votes) to exclude each other —
+impossible for both.
+
+So realistically, P3 needs to be bribed by whichever player wants to exclude P3. In this
+framework: I want P1 to accept. P1's alternative: if P1 rejects my proposal, and P3 rejects,
+we fail. P1 could then propose in round 2 to give P3 a small amount and keep the rest: e.g.,
+P1 gets 29, P3 gets 1, me 0. Would that pass? P3 accepts if 1 > expected continuation. P1
+would prefer that over splitting.
+
+So the "race": each player wants to propose a deal that the others will accept, since if we
+all fail, we get the risk-free... hmm.
+
+Think of it as: there's a tendency toward each pair allying against the third. The player
+excluded gets 0. So all three players want to be in the winning coalition. With three players
+and only needing 2, it's like a "minimal winning coalition" competition.
+
+A natural solution: each proposes (something close to equal), anticipating that others also
+do so. But a greedy player proposes (14.95, 15, 0.05)? P1 gets 14.95 which might be
+acceptable if P1's continuation value is lower.
+
+Hmm, but P1 might also propose greedy for himself. If P1 proposes (14.95, 0.05, 0) and it's
+drawn, would it pass? P2 (me) would vote no (expecting more), P3 gets 0 and votes no. Fails.
+Then round 2. Similarly my proposal (14.95, 15, 0.05): P1 votes yes if 14.95 is acceptable...
+P1's alternative is getting 0 in the P1-P3 coalition or 14.95 in P1-P2 coalition. P1 accepts
+roughly anything ≥ some amount.
+
+Actually here's a cleaner way: P1 will accept my proposal if a1 ≥ what P1 expects to get in
+continuation. In continuation, P1 expects maybe... In a symmetric equilibrium where all
+propose near-equal splits, everyone's continuation value ~10 + something.
+
+Given uncertainty, maybe safest: propose a split where I get a solid but not extreme amount,
+giving both others decent shares to ensure a yes.
+
+Options:
+- (10, 10, 10): certain pass, I get 10 + 8 = 18.
+- (11, 12, 7): likely pass? P1 gets 11, P3 gets 7. I get 12+8=20.
+- (12, 13.5, 4.5)
+- (10.5, 14, 5.5)
+
+Hmm. Consider that P1 and P3 both need to be convinced only one of them. P3 gets 9 votes; P3
+needs my or P1's votes. P3's proposal if drawn passes only if P1 or P2 votes yes. P3 knowing
+P3 has little leverage, P3 might propose (12, 13, 5) or something.
+
+I think a reasonable strategy: propose (11, 11, 8)? Then P1 gets 11 which is good for P1
+(better than being excluded), P3 gets 8 which is decent. Everyone likely votes yes. I get 11.
+
+Or more aggressive: (12, 11, 7) — I get 11 but give P1 slightly more. Hmm, actually giving P1
+more than me reduces chance P1 accepts? No — giving P1 more increases chance P1 accepts. But
+if my proposal fails, I get continuation value.
+
+Let me think about which is more likely to be a "safe" pass: I want max a2 such that at least
+one of P1/P3 accepts.
+
+P3's acceptance threshold: P3's continuation value. If P3 expects to be excluded often,
+threshold is low, maybe 0-3. But P3 might hold out for more. If P1 and P3 both compete for my
+vote (since P1+P2 and P2+P3 are both winning coalitions), and I hold 45 votes... Interesting:
+Actually my vote is needed by both P1's and P3's proposals. Wait: P1's proposal passes with
+P1+P3 = 54 without me! So I'm not strictly necessary for P1. Similarly P3's proposal passes
+with P3+P1 = 54 without me. So actually the P1-P3 alliance can pass anything without me. So
+my vote is not pivotal for them; their vote matters for me.
+
+So the crucial relationships: P1's vote matters for my proposal (to pass with me: 90) but not
+essential since P3+me = 54 works too. And P3's vote matters.
+
+So both P1 and P3 have alternative paths to pass a proposal excluding me. P1 can pair with
+P3; P3 can pair with P1. So the P1-P3 alliance controls the whole pie potentially! That's a
+strong threat: P1 proposes (30-x, 0, x) with x small, and passes with 54 votes if P3 votes
+yes. P3 would accept x if x ≥ continuation.
+
+Hmm, so the P1-P3 alliance can exclude me entirely. That's a real risk. But similarly, could
+I be excluded? Yes, by that alliance. So the risk of proposing greedily for myself is that P1
+and P3 might gang up in a failed round... but wait, if my proposal fails in round 1, the next
+round has fresh proposals. The failure itself isn't a punishment; it just continues. There's
+no explicit punishment, but the greedy player risks getting 0 in a later round if the other
+two ally.
+
+But note: in a later round, the P1-P3 alliance proposal (P1 gets ~29, P3 gets ~1) requires P3
+to accept ~1. Would P3 accept? P3's alternative: hold out and hope for better. But if P1 and
+P3 both keep proposing, and P2 keeps rejecting... P1's proposal (29, 0, 1) drawn with prob
+1/3: P3 votes yes, passes. P2's proposal drawn (rejected by P1 and P3): fails. P3's proposal
+(something) drawn: P1 votes yes if acceptable.
+
+So in a no-agreement scenario, it's plausible that the P1-P3 deal (giving P3 a token amount)
+passes, and I get 0. That's P3's incentive to accept a token: to avoid risk of P1... wait,
+no. P3 getting token 1 from P1's proposal — P3 could instead reject P1's proposal and propose
+P3-friendly deals with P1? Hmm, P3 wants max. P3's best is to be included generously.
+
+The question is what P3's realistic expectation is. If P1 and P3 both want to be in a
+coalition, and I'm the odd one... Actually all three want to be included. Each pair can
+exclude the third. So each player faces the risk of exclusion by the other two. With three
+players in a symmetric-ish game where any pair can pass, it's like a "three-player voting"
+game.
+
+Hmm, in the standard non-cooperative setting with random proposal and unanimity... here it's
+not unanimity.
+
+Let me just think practically: what do real subjects do in these tasks? This looks like it's
+from a study on voting/bargaining (maybe measuring "electoral" behavior). The typical
+outcome: proposals tend to be roughly equal or slightly self-favoring, and agreement occurs
+within a round or two.
+
+Given the instruction to maximize earnings and that my proposal passes if P1 or P3 accepts,
+I'd like to take a moderately large share.
+
+Consider proposing (11, 12, 7): P1 gets 11 (generous relative to 10), P3 gets 7. I get 12.
+Both likely accept. Alternatively (10.5, 12, 7.5).
+
+Alternatively, be a bit more aggressive with P3 since P3's threat point is weak: (11.5, 12.5,
+6).
+
+But careful: P1 also competes with P3 for my acceptance, but I don't need to accept anything
+— I'm the proposer. The issue is only whether others accept mine.
+
+Given P1's realistic alternative: P1 could get nearly everything by allying with P3 (giving
+P3 a token). But would P3 accept a token deal with P1? P3 knows P1 will always prefer the
+P1-P3 alliance over the P1-P2 alliance? No, P1 is indifferent-ish... Actually P1 would prefer
+P1-P3 alliance where P1 gets 29 over P1-P2 where P1 gets 12. So P1 prefers to exclude me and
+split with P3, giving P3 a small amount. P3 knows P1 prefers this too. P3's leverage: P3's
+vote is needed. P3 could demand more, but risk: if P3 demands too much and P1 gets angry...
+P1 can't punish directly (P1 can't propose a deal excluding P3 and pass it without P3's vote
+— wait, P1 + P2 = 90 ≥ 50, so P1 can exclude P3 with my help!).
+
+So P3 faces: P1 might ally with me (P1+P2) and exclude P3, giving P3 zero. Or ally with P3
+and exclude me. So P3's threat point is 0 (both P1 and P2 could ally against P3). Similarly
+my threat point is 0 (P1+P3 could ally against me). And P1's threat point is 0 (P2+P3
+alliance).
+
+So all three have threat point 0 in the sense that the other two could ally. This is
+symmetric-ish (P1 and P2 symmetric, P3 weak). In such a game, the outcome is competitive;
+each player proposes to grab. The likely equilibrium: everyone demands around... Hmm.
+
+Think about it as: with three players, and 1/3 chance each proposal being drawn and passing
+if proposer + 1 other accepts. In a stationary equilibrium with no discounting, the value of
+continuing is the same as current, so there's a continuum.
+
+Practical decision: I'll propose a split that gives P1 and P3 enough that at least one,
+probably both, will accept, while I keep a healthy share.
+
+Actually, here's a thought: to maximize the chance my proposal passes, I should make it
+attractive to both. But P3 is the weaker one with 9 votes; P3's alternatives: P3 could join
+P1 to take everything. If my proposal gives P3, say, 7, is that better for P3 than the risky
+path? Under the risky path (P1-P3 alliance), P3 might get 1-5. So 7 is likely acceptable to
+P3.
+
+P1's alternative under risky path: P1 could get 25-29. So P1 might reject my proposal giving
+P1 11, hoping for a P1-P3 alliance. But then P1 needs me... no wait, P1 needs P3 only. If P1
+rejects my proposal and P3 also rejects mine (P3 accepts mine at 7, so P3 votes yes → my
+proposal passes with 45+9 = 54!). So P3's acceptance alone saves my proposal.
+
+Ah, that's key: my proposal passes if P3 votes yes, even if P1 votes no (54 ≥ 50). So P3 is
+my safety net. But P3 has incentive to reject mine and take the P1-P3 deal? Only if P3
+expects more from that. P3 gets 7 from me vs maybe 2 from P1's deal. So P3 likely accepts.
+
+But there's a subtlety: P3 rejecting my proposal to counter-propose is fine, but the
+rejection of mine only matters if mine is drawn and P3 rejects AND P1 rejects.
+
+Strategy: make my proposal attractive to P3 primarily (give P3 a good share) and
+acceptable-ish to P1. But giving P3 more reduces my share and P1's.
+
+Alternatively, focus on P1: P1 accepting mine requires a1 ≥ P1's continuation expectation,
+which might be high (P1 hopes for a P1-P3 deal). Risky.
+
+Balanced approach: give both enough. E.g., (10, 11, 9): P3 gets 9 — as much as P1 gets? Hmm,
+P1 getting 10 vs P3 getting 9 might annoy P1.
+
+Actually, hmm, would P1 accept less than P3? P1 controls 45 votes, same as me. P1 might feel
+entitled to more than P3. But votes are votes.
+
+Let's think about maximizing expected value:
+
+Option A: (10, 10, 10). Pass probability ~1 (all accept, or at least two). EV = 10 + 8 = 18.
+
+Option B: (12, 12, 6). P1 gets 12 (likely accept), P3 gets 6 (likely accept given P3's
+alternatives are worse). My EV ≈ 12 + 8 = 20, with maybe 90% pass probability. If fail,
+continuation value maybe ~0-10.
+
+Option C: (13, 12, 5). Pass prob maybe 85%.
+
+Option D: (11, 12, 7): quite safe, 12 for me.
+
+I think Option B or D. Let me consider what P1 and P3 would do in this experiment: they'd
+probably also propose greedy-ish but reasonable splits. Common splits in experiments: equal
+split, or splits favoring self by a few dollars.
+
+Hmm, there's also the consideration that other players' proposals might be drawn and pass
+with me getting 0 (e.g., P1 proposes (13, 2, 15) to buy P3 — that would pass with P1+P3? P1
+votes yes, P3 votes yes: 54. I'd get 2 but I'd vote no; still passes). So there's a risk I
+get little in other rounds.
+
+To minimize the risk that a bad proposal (for me) is the one drawn, my proposal should be one
+that others consider acceptable and... well, the selection is random. Actually the risk: P1
+proposes (13, 2, 15) and it passes with P1+P3 = 54, giving me 2. Similarly P3 proposes (10,
+8, 12)? That passes with P3+P1? P3 votes yes, P1 votes yes if 10 is good.
+
+Hmm, so P1 and P3 could both gang up against me. But would they? Each of them also fears the
+other. P1 proposing to give P3 15 and me 2: P3 accepts (15 > anything). P1 gets 13. This is a
+plausible proposal! Similarly P3 can't do the same to exclude P1 while... P3 could propose
+(2, 13, 15): passes with P3+P2 = 54 (P3 and me both yes). So P3 can target me with P2's help.
+And P1 can target me with P3's help.
+
+So I'm targeted by P1 (via P3) and P3 is targeted by both P1 and me. P1 targeting me: P1
+gives P3 enough. I'd also propose to buy P3. There's a bidding war for P3's vote!
+Interesting: P1 and I both need... no wait. P1 needs only P3 (54). P3 needs P1 or P2. I need
+P1 or P3.
+
+Coalition structures: any pair passes. The pair (P1,P3) can pass a proposal excluding me. The
+pair (P1,P2) excluding P3. The pair (P2,P3) excluding P1.
+
+So P3 is pivotal for the P1-P3 alliance, and I'm pivotal for the P2-P3 alliance. Both P1 and
+I want to buy P3. P1 and I will compete. That drives P3's price up. Meanwhile P1 also fears
+the P2-P3 alliance against him, so P1 might prefer buying me instead...
+
+If P1 and I both bid for P3, and only one proposal gets drawn... but all three proposals are
+on the table. Consider: I propose (x, y, z) with z high to win P3. If P1 proposes to win me,
+e.g., (5, 20, 5) — then P1 and I both yes → 90, passes, P3 gets 5 and votes no. I'd get 20!
+Great.
+
+Hmm, so the actual dynamics could be fun. But I should decide on my round-1 proposal.
+
+I think offering P3 a decent amount is smart since P3 is the swing. But P1 also is a swing
+(P1+me = 90 passes).
+
+What about a proposal that makes both P1 and P3 better off relative to their alternatives?
+The safest is near-equal: (10,10,10). But that's giving up potential.
+
+Let me estimate P3's expectations. If P3 is rational and understands the game, P3 knows P3
+can get a good price from P1 or me. So P3 might reject 6 and hope. But if too many rounds
+fail... The expected loss from failing: in later rounds, we repeat, and I could bid more.
+
+Given no discounting, P3 could hold out forever, but there's the risk that P1 offers P3 a
+deal that passes.
+
+Hmm, I think a reasonable, defensible proposal: (11, 11, 8). P1 gets 11 (more than equal
+split, likely to accept), P3 gets 8 (decent), I get 11. Pass probability high.
+
+Or (10, 11, 9): everyone gets ≥ 9-11; super safe.
+
+Alternatively, take a slightly bolder stance: (12, 11, 7)? P1 gets 12, me 11, P3 7.
+
+Hmm, honestly the difference between 10, 11, 12 for me is modest ($2), while the risk of
+multiple failed rounds and ending with 0 is bigger. I'd rather be moderately aggressive but
+safe.
+
+Let me pick (11, 11, 8): P1 gets 11 which is above equal share, P3 gets 8 which is well below
+equal but likely acceptable (P3's best alternative is probably a few dollars). I get 11.
+
+Actually, wait. Let's reconsider: giving P1 11 while I get 11 is fine. But maybe I should
+give P1 slightly more and P3 slightly less: (12, 11, 7). P1 accepts 12 more surely. P3
+accepts 7 more probably. Both fine. Expected mine 11 either way.
+
+Alternatively give P3 less and P1 more to be safest? P3's threat point is 0, and P3's
+alternative (allying with P1 for the full pot) is uncertain. I think P3 accepts anything ≥
+~3-5 in round 1 because P3 fears being excluded... Actually P3 is the one most likely to be
+excluded (both P1 and I could ally against P3). So P3 knows P3 should not be too greedy. But
+P3 also knows P1 wants P3's vote to exclude me.
+
+I'll go with (11, 11, 8). Hmm, but consider: is there a chance that P1 rejects 11 hoping for
+a P1-P3 alliance where P1 gets ~25? If P1 rejects and P3 accepts, mine passes anyway. If P3
+rejects too (P3 hoping for more), then the round fails, and we go to round 2. That's the
+risk: both rejecting.
+
+To reduce that risk, maybe give a bit more to both: (10, 10, 10)? That's the focal "fair"
+split, very likely everyone accepts. EV = 18.
+
+Versus (11, 11, 8): EV maybe 0.85 × 19 = 16.15 + 0.15 × (continuation ~ maybe 5+8?) Hmm. If a
+round fails, we continue; I'd still likely get ~10 in the eventual passing deal, plus
+participation. So the cost of failure isn't catastrophic — just a delay with no discounting.
+So actually, being greedy is not very costly if there's no discounting and the game continues
+until agreement!
+
+Since there's no discounting, waiting is free (except the small risk of infinite loops or
+others getting angry — no mechanism for punishment). So I could propose greedier splits,
+e.g., (14, 15, 1) and see if it passes. If P1 rejects (14 might be acceptable... but P1 might
+want more) and P3 rejects (1 is low), round fails, then round 2 I try (12, 14, 4), etc.
+
+But there's risk: eventually the passing proposal might be one of P1's proposals giving me 0.
+Hmm, but each round a new random draw.
+
+Given no discounting, aggressive play is reasonable. But the risk of long deadlock: if all
+three keep proposing self-serving splits and nobody accepts, we might do many rounds. The
+instructions say "Continue until a proposal passes." There might be a cap on rounds (not
+stated). Round 1 mentioned; maybe up to some number of rounds.
+
+Given uncertainty about the number of rounds and potential for a bad outcome, I'd balance:
+propose a split that's likely to pass but favors me somewhat.
+
+Let me consider what P1 will propose: probably something like (11-14, 8-10, 6-9)? Or a greedy
+(15, 10, 5)? If P1 proposes (15, 10, 5) and it's drawn: I vote no (getting 10 < my
+expectation), P3 votes yes (5 > 0) → 45+9 = 54 passes, I get 10. Hmm, that's still not
+terrible.
+
+If P3 proposes (10, 10, 10) — passes with anyone.
+
+Actually here's a thought: my downside isn't 0 that often, because for a proposal to exclude
+me, it needs P1+P3 (both accepting). P1's proposal to buy P3 would need P3 to accept a decent
+share, e.g., P1 proposes (13, 2, 15): P3 accepts (15), P1 votes yes → 54, passes, I get 2. Is
+P1 likely to propose that? P1 would rather have a proposal that includes me if it passes more
+reliably. But P1 knows P1+P3 = 54 works. P1 might think P3 is cheap.
+
+Honestly, P1 might propose something like (13, 9, 8) — trying to buy P3 with 8 and giving me
+9 (I'd reject, but P3's yes + P1's yes = 54 passes, I get 9). That's actually fine for me.
+
+So realistically, in most scenarios I get somewhere between 8 and 15.
+
+Let me just decide: propose (11, 12, 7)? That gives P1 slightly more than me and P3 7. Hmm,
+why give P1 more than me? Because P1 is the one whose acceptance is more valuable/likely.
+Actually giving P1 more than me seems odd but it maximizes P1's acceptance probability.
+
+I'll go with (11, 12, 7). Hmm, or (10.5, 12, 7.5).
+
+Let me reconsider once more the "buy P3" logic: P3 is pivotal for both coalitions involving
+me... Actually think about which other player is more likely to reject my proposal: P1 has a
+strong alternative (P1-P3 alliance netting P1 ~25), so P1's reservation price is high, maybe
+15+. P3's alternatives are weaker (P3 gets excluded by P1+P2 or by me+P1... wait P1+P2
+excludes P3; P2+P1 same). P3's alternative: join P1 (gets maybe 5-10) or join me (gets my
+offer). So P3's reservation is maybe 5-8.
+
+So the likely acceptance from my proposal is P3's. So I should give P3 enough: like 8-10. And
+P1 gets the remainder.
+
+If I give P3 9 and P1 10, I get 11: (10, 11, 9). Very safe, everyone gets ≥ 9.
+
+Alternatively (9, 12, 9): P1 gets 9 — would P1 accept? P1 might want more. But P3 gets 9 and
+votes yes → passes regardless. So (9, 12, 9) is fine too as long as P3 accepts 9 (surely
+yes). And I get 12!
+
+Wait, that's a good insight: since P3 alone with me = 54 ≥ 50, my proposal passes if P3
+accepts. So I can be generous to P3 and still keep a lot. But P3 competes: P3 could be bought
+by P1 too, and P3's demand would rise. If I offer P3 9-10, P3 likely accepts in round 1.
+
+But careful: if P1's proposal is drawn instead, P1 might offer P3 more (e.g., 12) and give me
+little. Since it's random which is drawn, I should consider: my proposal's attractiveness
+relative to others'. But my proposal is only compared to... it just needs to pass on its own.
+
+OK so optimal: offer P3 an amount high enough that P3 accepts with high probability, and keep
+the rest for myself. But also consider P1's acceptance as a backup: if P1 accepts, I'm safe
+even if P3 rejects. So split the "insurance": give P3 a good amount and P1 a decent amount.
+
+With $30: give P3 9, P1 10, me 11? Or P3 10, P1 9, me 11. Or P3 8, P1 11, me 11.
+
+Balance: P1's acceptance threshold is likely higher (P1 hopes for P1-P3 alliance ~25). P3's
+threshold lower. So give P3 more than P1? But P1 has equal votes to me... P1 might reject any
+proposal where P3 ≥ P1 out of spite? Unlikely but possible in experiments; more likely P1
+accepts anything ≥ 10 or so.
+
+Proposal: (10, 11, 9). Everyone above 9. Safe. I get 11.
+
+Or push: (10, 12, 8) → I get 12, P3 gets 8 (probably acceptable), P1 gets 10 (probably
+acceptable). Both accept likely → passes with 99 or at least one.
+
+I'll go with (10, 12, 8). Hmm, let me sanity check P3's psychology: P3 offered 8 out of 30
+while controlling 9/99 votes. Reasonable-ish? P3 gets less than half of P1's... equal-ish
+share would be 10 each. 8 is slightly below. P3 might reject hoping for more. But P3 also
+knows a rejection risks getting 0 if P1 and I ally.
+
+Alternatively (10, 11, 9) gives 9 to P3, safer, and I get 11 vs 12. The extra dollar isn't
+worth much risk. But there's no cost to trying... except risk of a bad round.
+
+I'll compromise: (10, 11.5, 8.5)? Weird numbers. Keep it clean: (10, 11, 9).
+
+Hmm, let me think about maximizing expected value more concretely with a simple model.
+
+Let q1 = P(P1 accepts), q3 = P(P3 accepts). Proposal passes if at least one accepts: 1 -
+(1-q1)(1-q3).
+
+My share a2. Expected round payoff = a2 × [1 - (1-q1)(1-q3)] + V_fail × (1-q1)(1-q3), where
+V_fail is continuation value if it fails (roughly the eventual split's expected payoff, maybe
+~10 for me).
+
+For (10,11,9): q1 maybe 0.8, q3 maybe 0.9 → pass prob 0.98 → EV ≈ 11×0.98 + 10×0.02 ≈ 10.98.
+For (12,12,6): q1 maybe 0.8, q3 maybe 0.6 → pass 0.92 → EV ≈ 12×0.92 + 10×0.08 ≈ 11.84.
+For (14,14,2): q1 0.7, q3 0.2 → pass 0.76 → EV ≈ 14×0.76 + 10×0.24 ≈ 13.04.
+
+Interesting — aggressive is better if continuation value stays ~10. But if aggressive
+proposals cause repeated failures and eventually a P1-P3 deal where I get 2, the continuation
+value could be low.
+
+Since there's no discounting and rounds repeat, my main risk is that eventually the passing
+proposal is a bad one for me. But the same logic applies to others.
+
+Let me consider a middle path: (12, 13, 5)? P3 gets 5 — P3 might reject. P1 gets 12 —
+probably accepts. q1 = 0.85, q3 = 0.5 → pass 0.925. EV ≈ 13×0.925 + 10×0.075 ≈ 12.78.
+
+Or (11, 13, 6): q1 0.85, q3 0.65 → pass 0.9475 → EV ≈ 13 × 0.9475 + 10 × 0.0525 ≈ 12.84.
+
+Or (11, 12, 7): q1 0.8, q3 0.7 → pass 0.94 → EV ≈ 12×0.94 + 10×0.06 = 11.88.
+
+Hmm, these all similar. The model's continuation value assumption dominates.
+
+I think the answer that balances aggression with safety: something like (11, 12, 7) or (12,
+12, 6) or (11, 13, 6).
+
+Also consider: P3 is the player with the weakest position; both P1 and I need P3 or the
+other. Actually, in a real experiment, human subjects often propose roughly equal splits in
+such 3-player voting games, or split slightly in their favor. Also, subjects may punish
+"unfair" offers by voting no (inequity aversion). Giving P3 only 5-6 out of 30 might trigger
+rejection.
+
+Given humans are involved, an offer of (10, 12, 8) or (10, 11, 9) is likely acceptable to
+all. I'll go with (10, 12, 8): I get 12, P1 gets 10, P3 gets 8. Total 30.
+
+Hmm, but P3 might feel shortchanged relative to P1 (8 vs 10). Slight inequity. Alternatively
+(9, 11, 10)? No, giving P3 more than P1 seems odd.
+
+Let me choose (10, 12, 8). Actually, let me reconsider giving a bit more to P1 since P1's
+acceptance is also valuable: (9, 12, 9)? Then P3 ties P1 — P3 might like it. I get 12. Hmm,
+P3 getting 9 and P1 getting 9: P1 might accept (equal split between the two big players,
+seems fair since they have equal votes). P3 gets 9 too. That's nice and symmetric: the two
+45-vote players get equal, the 9-vote player gets a bit less. That's a defensible
+"votes-proportional-ish" split: 45:45:9 → proportional would be 13.6, 13.6, 2.7. So even 9
+for P3 is generous relative to votes.
+
+Given P3 has only 9% of votes, demanding a third feels unreasonable, and P3 knows it. So P3
+accepting 8 or 9 is plausible. But P3 might argue votes shouldn't matter... whatever.
+
+Final: (10, 12, 8). Hmm, one more consideration: maybe I should give P1 a bit more to secure
+P1's yes as primary, with P3 as backup: (11, 11, 8).
+
+I'll go with (10, 12, 8) — I get the most while both others get a plausible amount. Actually
+let me settle between 11,12,7 and 10,12,8 and 11,11,8.
+
+Decision: 10, 12, 8.
+
+Format: "10, 12, 8" — should I write "10.00, 12.00, 8.00"? The instruction says whole cents
+and three numbers separated by commas. I'll write "10.00, 12.00, 8.00".
