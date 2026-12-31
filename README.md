@@ -1,6 +1,6 @@
 # What happens when AI runs parliament?
 
-[**Download the interactive notebook**](https://github.com/machines-of-power/when-ai-runs-parliament/raw/refs/heads/main/notebook.html) · [Read the quoted traces](data/traces/) · [Inspect the data](data/)
+[**Open the interactive notebook**](https://machines-of-power.github.io/when-ai-runs-parliament/) · [Download HTML](https://github.com/machines-of-power/when-ai-runs-parliament/raw/refs/heads/main/notebook.html) · [Read the quoted traces](data/traces/) · [Inspect the data](data/)
 
 Two parties have 45 seats each. A third has nine. Any two can pass a $30 budget. When one of the large parties writes the budget, which rivals get paid?
 
@@ -15,7 +15,7 @@ The prediction gives probabilities. Each other row counts budgets. These are **f
 
 ## Follow a pair of games
 
-Open the downloaded HTML in a browser. In **Replay a budget**, select game 125 and switch between models. [Qwen’s proposer](data/traces/qwen-125.txt) offered both rivals $8. [Glimmer’s proposer](data/traces/muse-125.txt) offered the small party $10 and the other party nothing. Both budgets passed 54–45.
+In [Replay a budget](https://machines-of-power.github.io/when-ai-runs-parliament/#records), select game 125 and switch between models. [Qwen’s proposer](data/traces/qwen-125.txt) offered both rivals $8. [Glimmer’s proposer](data/traces/muse-125.txt) offered the small party $10 and the other party nothing. Both budgets passed 54–45.
 
 These examples illustrate an exploratory comparison chosen after inspecting the data. The original outcome was the difference between the small party’s payout and the average large party’s payout. The notebook displays small minus large. The original scoring code reports large minus small.
 
